@@ -1,8 +1,8 @@
 ![TONAL · Key, tempo and vocals](images/tonal.svg)
 
 <p align="center"><strong>Find the key of a beat, send it to your vocal track and record in tune.</strong></p>
-<p align="center"><a href="https://github.com/kxtorze/TONAL/releases/latest/download/TONAL-Setup.exe"><img src="images/download.svg" width="320" alt="Download TONAL for Windows x64"></a></p>
-<p align="center">Windows 10 / 11 · Standalone · VST® 3 · CLAP<br><a href="https://github.com/kxtorze/TONAL/releases/latest">Release notes</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#ru">На русском</a></p>
+<p align="center"><a href="https://github.com/kxtorze/TONAL/releases/latest"><img src="images/download.svg" width="320" alt="Download TONAL for Windows x64"></a></p>
+<p align="center">Windows 10 / 11 · Standalone · VST® 3 · CLAP<br><a href="https://kxtorze.github.io/TONAL/">Website</a> &nbsp; · &nbsp; <a href="https://github.com/kxtorze/TONAL/releases/latest">Release notes</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#ru">На русском</a></p>
 
 ## TONAL
 
@@ -19,7 +19,7 @@ Drop in a folder of tracks to see keys, Camelot codes and BPM together. Check th
 
 ## Installation
 
-1. Download [TONAL-Setup.exe](https://github.com/kxtorze/TONAL/releases/latest/download/TONAL-Setup.exe) and select the app, VST3, CLAP or any combination.
+1. Download the installer (`TONAL_<version>_windows_x64.exe`) from the [latest release](https://github.com/kxtorze/TONAL/releases/latest) and select the app, VST3, CLAP or any combination.
 2. Plug-ins require a compatible 64-bit host and Microsoft Edge WebView2 Runtime. Rescan plug-ins in your DAW if needed.
 3. Press **F1** for the guide. Click the TONAL logo and select **Check for updates** to open the latest release.
 
@@ -28,7 +28,7 @@ Drop in a folder of tracks to see keys, Camelot codes and BPM together. Check th
 
 **TONAL** определяет тональность и темп треков, показывает сетку ударов и код Camelot. Можно прослушать файлы, переименовать их и записать теги.
 
-[Скачайте установщик для Windows x64](https://github.com/kxtorze/TONAL/releases/latest/download/TONAL-Setup.exe). Отдельно выберите приложение и нужные форматы плагинов.
+[Скачайте установщик для Windows x64](https://github.com/kxtorze/TONAL/releases/latest). Отдельно выберите приложение и нужные форматы плагинов.
 
 Поставьте **TONAL Key** на инструментальную дорожку, а **TONAL Tune** на вокал. Выберите одинаковую группу в обоих плагинах. В Key нажмите «Слушать», выберите тональность и отправьте её в Tune.
 
