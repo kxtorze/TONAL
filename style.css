@@ -84,6 +84,11 @@ ul.ok li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height
 .speed div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#ffffff06}
 .speed b{display:block;font-size:22px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .speed span{color:var(--dim);font-size:13px}
+/* chop */
+.chop{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:start}
+.chop>div{display:grid;gap:22px}
+.chop .shot{box-shadow:none;filter:drop-shadow(0 24px 40px #0009)}
+.soon{margin-left:10px;border:1px solid #f0c27a66;border-radius:999px;padding:4px 12px;color:#f0c27a;background:#f0c27a14;letter-spacing:.04em;text-transform:none}
 /* install */
 .install{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -114,7 +119,7 @@ html[lang=en] .ru-only,html[lang=ru] .en-only{display:none}
 @media (max-width:960px){
  nav .links{display:none}
  .hero .wrap,.flow,.split,.install{grid-template-columns:1fr}
- .three{grid-template-columns:1fr}
+ .three,.chop{grid-template-columns:1fr}
  .stage{height:380px}
  .speed{grid-template-columns:1fr 1fr}
  .docs,.grid4{grid-template-columns:1fr}
