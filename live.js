@@ -1414,11 +1414,54 @@ class Tour {
     this.element = element;
     this.pin = element.querySelector('.pin');
     this.scenes = [...element.querySelectorAll('.scene')].map((scene) => ({ scene, shot: scene.querySelector('.shot'), words: scene.querySelector('.words'), giant: scene.querySelector('.giant') }));
-    this.marks = [...element.querySelectorAll('.rail button')];
-    this.bars = this.marks.map((mark) => mark.querySelector('i'));
+    this.rail = element.querySelector('.rail');
+    this.marks = [...element.querySelectorAll('.tabs button')];
+    this.thumb = element.querySelector('.tabs i');
+    this.arrows = [...element.querySelectorAll('.arrow')];
     this.place = null;
     this.heart = [0, 0];
+    this.aim = 0; // the scene that was asked for with a button, an arrow or a finger
+    this.until = 0;
+    this.flat = 0; // 1: the scenes change sideways (asked for), 0: upwards (scrolled)
+    this.finger = 0;
+    this.drag = 0;
     this.marks.forEach((mark, i) => { mark.onclick = () => this.show(i); });
+    this.arrows.forEach((arrow, i) => { arrow.onclick = () => this.step(i ? 1 : -1); });
+    addEventListener('keydown', (event) => {
+      const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!way || !this.on || !this.still || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.target.closest?.('input,textarea,select')) return;
+      event.preventDefault();
+      this.step(way);
+    });
+    this.ride = null;
+    for (const kind of ['wheel', 'touchstart']) addEventListener(kind, () => { if (this.ride) [this.ride, this.until] = [null, 0]; }, { passive: true });
+    this.swipe();
+  }
+  // A finger that goes sideways takes the window with it and turns to the next tool. Up and down stays the page's own scrolling.
+  swipe() {
+    let from = null;
+    let aside = null;
+    const move = ({ touches }) => {
+      if (!from || touches.length > 1) return;
+      const x = touches[0].clientX - from[0];
+      const y = touches[0].clientY - from[1];
+      if (aside === null && Math.max(Math.abs(x), Math.abs(y)) > 8) aside = Math.abs(x) > Math.abs(y) * 1.2;
+      if (!aside) return;
+      const end = (x > 0 && this.now === 0) || (x < 0 && this.now === this.scenes.length - 1);
+      this.finger = x * (end ? 0.25 : 0.7);
+      from[2] = x;
+    };
+    const stop = () => {
+      if (from && aside && Math.abs(from[2]) > 40) this.step(from[2] < 0 ? 1 : -1);
+      [from, aside, this.finger] = [null, null, 0];
+    };
+    this.pin.addEventListener('touchstart', ({ touches }) => {
+      from = this.on && touches.length === 1 ? [touches[0].clientX, touches[0].clientY, 0] : null;
+      aside = null;
+    }, { passive: true });
+    this.pin.addEventListener('touchmove', move, { passive: true });
+    this.pin.addEventListener('touchend', stop, { passive: true });
+    this.pin.addEventListener('touchcancel', () => { [from, aside, this.finger] = [null, null, 0]; }, { passive: true });
   }
   // A window that is too low (a phone on its side) shows the scenes one under another.
   fold(tall) {
@@ -1432,7 +1475,24 @@ class Tour {
     }
   }
   show(i) {
-    scrollTo({ top: this.top + i * this.length, behavior: 'smooth' });
+    const time = 800 + 300 * Math.max(0, Math.abs(i - this.now) - 1);
+    [this.aim, this.until, this.used] = [i, performance.now() + time + 500, true];
+    this.ride = { from: window.scrollY, start: performance.now(), time };
+  }
+  // The way to the asked scene, alike in every browser. A scene rests near its place and changes half-way to the next one,
+  // so the way is quick at the places and slow between them. A wheel or a finger takes over at once.
+  roll() {
+    const part = clamp((performance.now() - this.ride.start) / this.ride.time, 0, 1);
+    const way = this.top + this.aim * this.length - this.ride.from;
+    const scenes = Math.max(1, Math.round(Math.abs(way) / this.length));
+    const done = part + (0.65 * Math.sin(TAU * part * scenes)) / (TAU * scenes);
+    scrollTo({ top: this.ride.from + way * done, behavior: 'instant' });
+    if (part === 1) this.ride = null;
+  }
+  // Quick clicks count from the scene that is on its way.
+  step(way) {
+    const next = (performance.now() < this.until ? this.aim : this.now) + way;
+    if (next >= 0 && next < this.scenes.length) this.show(next);
   }
   measure() {
     this.fold(innerHeight >= 520);
@@ -1443,15 +1503,24 @@ class Tour {
   }
   draw(t, passed) {
     if (!this.on) return;
+    if (this.ride) this.roll();
     const goal = clamp((scroll.y - this.top) / this.length, 0, this.scenes.length - 1);
     if (scroll.y < this.top - view[1] * 1.2 || scroll.y > this.top + this.length * (this.scenes.length - 1) + view[1] * 1.2) {
-      this.inside = false;
+      this.inside = this.still = false;
       for (const { scene } of this.scenes) scene.asleep = true;
       return;
     }
     this.inside = scroll.y > this.top - view[1] * 0.5 && scroll.y < this.top + this.length * (this.scenes.length - 1) + view[1] * 0.4;
     this.place = this.place === null || Math.abs(goal - this.place) > 1.5 ? goal : near(this.place, goal, passed, 14);
     if (Math.abs(this.place - goal) < 0.0005) this.place = goal;
+    this.still = scroll.y > this.top - view[1] * 0.3 && scroll.y < this.top + this.length * (this.scenes.length - 1) + view[1] * 0.3;
+    if (this.still && !this.used) this.rail.classList.add('ask');
+    else if (this.used) this.rail.classList.remove('ask');
+    if (Math.abs(this.place - this.aim) < 0.002) this.until = 0;
+    this.flat = near(this.flat, performance.now() < this.until ? 1 : 0, passed, 22);
+    this.drag = near(this.drag, this.finger, passed, this.finger ? 30 : 9);
+    const { flat, drag } = this;
+    const up = 1 - flat;
     const wide = view[0] > 860;
     const lean = clamp(scroll.speed / 420, -7, 7);
     this.scenes.forEach(({ scene, shot, words, giant }, i) => {
@@ -1467,20 +1536,27 @@ class Tour {
       if (asleep) return;
       const sway = wide ? Math.sin(t * 0.6 + i) * 0.8 : 0;
       shot.style.opacity = Math.min(1, seen * 2.2).toFixed(3);
-      shot.style.transform = `translate3d(0,${((1 - come) * (wide ? 46 : 14) - go * (wide ? 38 : 9)).toFixed(2)}vh,0) rotateX(${((1 - come) * 52 - go * 34 - pointer.y * 5 + lean * 0.5).toFixed(2)}deg) rotateY(${(wide ? pointer.x * 8 - 6 + sway : 0).toFixed(2)}deg) scale(${(0.7 + 0.3 * come - 0.14 * go).toFixed(4)})`;
+      const side = flat * ((1 - come) - go);
+      shot.style.transform = `translate3d(calc(${(side * (wide ? 36 : 70)).toFixed(2)}vw + ${drag.toFixed(1)}px),${(up * ((1 - come) * (wide ? 46 : 14) - go * (wide ? 38 : 9))).toFixed(2)}vh,0) rotateX(${(up * ((1 - come) * 52 - go * 34 + lean * 0.5) - pointer.y * 5).toFixed(2)}deg) rotateY(${((wide ? pointer.x * 8 - 6 + sway : 0) - side * 38 - drag * 0.05).toFixed(2)}deg) scale(${(0.7 + 0.3 * come - 0.14 * go).toFixed(4)})`;
       // One text leaves before the next one comes, so they never lie over each other.
       const enter = ease((x + (wide ? 0.5 : 0.46)) / 0.24);
       const leave = ease((x - 0.24) / 0.26);
       words.style.opacity = (enter * (1 - leave)).toFixed(3);
-      words.style.transform = `translate3d(0,${((1 - enter) * 70 - leave * 70).toFixed(1)}px,0)`;
+      const way = (1 - enter - leave) * 70;
+      words.style.transform = `translate3d(${(way * flat + drag * 0.4).toFixed(1)}px,${(way * up).toFixed(1)}px,0)`;
       giant.style.opacity = seen.toFixed(3);
       giant.style.transform = `translate3d(${(-x * 42).toFixed(2)}%,-50%,0)`;
     });
-    this.bars.forEach((bar, i) => { bar.style.transform = `scaleX(${clamp(this.place - i + 1, 0, 1).toFixed(3)})`; });
-    const now = Math.round(this.place);
+    this.slide = near(this.slide ?? this.place, this.ride ? this.aim : this.place, passed, 13);
+    this.thumb.style.transform = `translateX(${(this.slide * 100).toFixed(2)}%)`;
+    const now = this.ride ? this.aim : Math.round(this.place);
     if (now !== this.now) {
       this.now = now;
-      this.marks.forEach((mark, i) => mark.classList.toggle('on', i === now));
+      this.marks.forEach((mark, i) => {
+        mark.classList.toggle('on', i === now);
+        mark.setAttribute('aria-current', i === now);
+      });
+      this.arrows.forEach((arrow, i) => arrow.setAttribute('aria-disabled', now === (i ? this.scenes.length - 1 : 0)));
     }
   }
 }
