@@ -647,7 +647,12 @@ class Voice {
   step(t, passed) {
     let goal;
     let cents;
-    if (this.hand) {
+    const real = this.source?.(t);
+    if (real) {
+      this.note = real.note;
+      cents = real.cents;
+      goal = real.level;
+    } else if (this.hand) {
       const place = this.hand.x * 12;
       this.note = Math.floor(place);
       cents = (place - this.note - 0.5) * 100;
@@ -659,7 +664,7 @@ class Voice {
       goal = voice.level;
       cents = voice.cents;
     }
-    this.level = near(this.level, goal, passed, 16);
+    this.level = near(this.level, goal, passed, real ? 40 : 16);
     this.owed += passed * 120;
     while (this.owed >= 1) {
       this.owed -= 1;
@@ -669,6 +674,7 @@ class Voice {
   }
   draw(t, passed) {
     this.step(t, passed);
+    this.sing?.draw();
     const [w, h] = sizeOf(this.canvas);
     if (!w) return;
     const ratio = Math.min(devicePixelRatio, 2);
@@ -688,6 +694,591 @@ class Voice {
     });
   }
 }
+
+// The voice trial of the site: finds the notes of a short recording and pulls them to the nearest semitone.
+// A small demo in plain JavaScript, not the engine of TONAL Tune. Pure functions without a page, tested by tuner-test.mjs.
+
+const HOP = 0.005; // seconds between two measurements
+const toNote = (hz) => 69 + 12 * Math.log2(hz / 440);
+const toHz = (note) => 440 * 2 ** ((note - 69) / 12);
+
+// About 16 kHz is enough to find the pitch and keeps the work small.
+function thin(x, rate) {
+  const by = Math.max(1, Math.round(rate / 16000));
+  const out = new Float32Array(Math.floor(x.length / by));
+  for (let i = 0; i < out.length; i++) {
+    let sum = 0;
+    for (let j = 0; j < by; j++) sum += x[i * by + j];
+    out[i] = sum / by;
+  }
+  return { x: out, rate: rate / by };
+}
+
+// YIN around the sample `at`: { hz, clear 0..1, level }. hz is 0 when no note is heard.
+function pitchAt(x, rate, at, scratch) {
+  const longest = Math.floor(rate / 70);
+  const shortest = Math.floor(rate / 1000);
+  const size = longest * 2;
+  const from = Math.round(at - (size + longest) / 2);
+  if (from < 0 || from + size + longest >= x.length) return { hz: 0, clear: 0, level: 0 };
+  let power = 0;
+  for (let i = from; i < from + size; i++) power += x[i] * x[i];
+  const level = Math.sqrt(power / size);
+  if (level < 0.0015) return { hz: 0, clear: 0, level };
+  const d = scratch;
+  let sum = 0;
+  d[0] = 1;
+  for (let lag = 1; lag <= longest; lag++) {
+    let diff = 0;
+    for (let i = from; i < from + size; i++) {
+      const e = x[i] - x[i + lag];
+      diff += e * e;
+    }
+    sum += diff;
+    d[lag] = sum ? (diff * lag) / sum : 1;
+  }
+  let best = 0;
+  for (let lag = shortest; lag < longest; lag++) {
+    if (d[lag] < 0.14) {
+      while (lag + 1 < longest && d[lag + 1] < d[lag]) lag++;
+      best = lag;
+      break;
+    }
+    if (!best || d[lag] < d[best]) best = lag;
+  }
+  if (d[best] > 0.3) return { hz: 0, clear: 0, level };
+  const [a, b, c] = [d[best - 1], d[best], d[best + 1]];
+  const bend = a - 2 * b + c;
+  const lag = best + (bend > 0 ? (a - c) / (2 * bend) : 0);
+  return { hz: rate / lag, clear: 1 - d[best], level };
+}
+
+// The whole recording: one measurement every HOP. note is a number of semitones or NaN where nobody sings.
+function listen(sound, soundRate) {
+  const { x, rate } = thin(sound, soundRate);
+  const scratch = new Float32Array(Math.floor(rate / 70) + 2);
+  const count = Math.floor(sound.length / soundRate / HOP);
+  const raw = [];
+  let loud = 0;
+  for (let i = 0; i < count; i++) {
+    const found = pitchAt(x, rate, i * HOP * rate, scratch);
+    loud = Math.max(loud, found.level);
+    raw.push(found);
+  }
+  // Breath and room noise: far below the loudest place.
+  const note = Float32Array.from(raw, ({ hz, level }) => (hz && level > loud * 0.03 ? toNote(hz) : NaN));
+  const level = Float32Array.from(raw, (one) => one.level);
+  // Jumps of an octave for a moment are mistakes of the measurement.
+  const clean = note.map((value, i) => {
+    if (Number.isNaN(value)) return value;
+    const near = Array.from(note.subarray(Math.max(0, i - 8), i + 9)).filter((one) => !Number.isNaN(one)).sort((a, b) => a - b);
+    const middle = near[near.length >> 1];
+    return Math.abs(value - middle) < 5 ? value : near.length > 5 ? middle : NaN;
+  });
+  // Shorter than 40 ms is a click, not a note.
+  for (let i = 0; i < clean.length;) {
+    let end = i;
+    while (end < clean.length && !Number.isNaN(clean[end])) end++;
+    if (end - i < 0.04 / HOP) clean.fill(NaN, i, end);
+    i = Math.max(end, i) + 1;
+  }
+  return { note: clean, level, loud };
+}
+
+// Where the voice should be. robot: exactly on the note. Otherwise it slides there and keeps some of its own movement.
+function aim(note, robot) {
+  // The middle of the voice without its vibrato: the mean of 0.18 s, one swing.
+  const reach = Math.round(0.09 / HOP);
+  const calm = note.map((sung, i) => {
+    if (Number.isNaN(sung)) return NaN;
+    let [sum, count] = [sung, 1];
+    for (const way of [-1, 1]) {
+      for (let j = 1; j <= reach; j++) {
+        const one = note[i + way * j];
+        if (one === undefined || Number.isNaN(one)) break;
+        sum += one;
+        count += 1;
+      }
+    }
+    return sum / count;
+  });
+  const goal = new Float32Array(note.length).fill(NaN);
+  const out = new Float32Array(note.length).fill(NaN);
+  let now = NaN;
+  let away = 0;
+  let shift = 0;
+  let slow = 0;
+  for (let i = 0; i < note.length; i++) {
+    const sung = note[i];
+    if (Number.isNaN(sung)) {
+      now = NaN;
+      continue;
+    }
+    if (Number.isNaN(now)) {
+      // The start of a tone often slides: look at the first tenth of a second.
+      const first = Array.from(note.subarray(i, i + 0.1 / HOP)).filter((one) => !Number.isNaN(one)).sort((a, b) => a - b);
+      now = Math.round(first[first.length >> 1]);
+      away = 0;
+      slow = sung;
+      shift = robot ? now - sung : 0;
+    }
+    // A new note only when the voice has really gone there, so vibrato does not flutter between two.
+    away = Math.abs(calm[i] - now) > 0.57 ? away + 1 : 0;
+    if (away > 0.045 / HOP) {
+      now = Math.round(calm[i]);
+      away = 0;
+    }
+    goal[i] = now;
+    slow += (sung - slow) * (1 - Math.exp(-HOP / 0.06));
+    if (robot) shift = now - sung;
+    else shift += (0.92 * (now - slow) - shift) * (1 - Math.exp(-HOP / 0.05));
+    out[i] = sung + shift;
+  }
+  return { goal, out };
+}
+
+// Share of the sung time that is within 25 cents of a note.
+function accuracy(note) {
+  let sung = 0;
+  let good = 0;
+  for (const one of note) {
+    if (Number.isNaN(one)) continue;
+    sung += 1;
+    if (Math.abs(one - Math.round(one)) <= 0.25) good += 1;
+  }
+  return { seconds: sung * HOP, share: sung ? Math.round((good / sung) * 100) : 0 };
+}
+
+// Moves the voice to `target` (one value every HOP) with the sound of the voice kept: TD-PSOLA.
+function retune(x, rate, note, target) {
+  const at = (list, sample) => list[Math.min(list.length - 1, Math.max(0, Math.round(sample / rate / HOP)))];
+  // A softened copy, the periods are easier to find in it.
+  const soft = new Float32Array(x.length);
+  let [a, b] = [0, 0];
+  const k = 1 - Math.exp((-2 * Math.PI * 900) / rate);
+  for (let i = 0; i < x.length; i++) {
+    a += (x[i] - a) * k;
+    b += (a - b) * k;
+    soft[i] = b;
+  }
+  const rest = Math.round(rate * 0.005);
+  const marks = [];
+  let mark = rest;
+  let singing = false;
+  while (mark < x.length - rest) {
+    const sung = at(note, mark);
+    if (Number.isNaN(sung)) {
+      marks.push({ at: mark, period: rest, sung: false });
+      mark += rest;
+      singing = false;
+      continue;
+    }
+    const period = rate / toHz(sung);
+    if (!singing) {
+      // First period of a tone: its highest place.
+      let top = mark;
+      for (let i = mark; i < Math.min(x.length, mark + period); i++) if (soft[i] > soft[top]) top = i;
+      mark = top;
+      singing = true;
+    } else {
+      // The next period looks like the last one: compare around the expected place.
+      const last = marks[marks.length - 1].at;
+      const half = Math.round(period / 2);
+      const reach = Math.round(period * 0.18);
+      const guess = Math.round(last + period);
+      let best = -Infinity;
+      let place = guess;
+      for (let shift = -reach; shift <= reach; shift++) {
+        const to = guess + shift;
+        if (to - half < 0 || to + half >= x.length || last - half < 0) continue;
+        let same = 0;
+        let power = 1e-9;
+        for (let i = -half; i < half; i += 2) {
+          same += soft[last + i] * soft[to + i];
+          power += soft[to + i] * soft[to + i];
+        }
+        const score = same / Math.sqrt(power) - Math.abs(shift / reach) * 1e-4;
+        if (score > best) [best, place] = [score, to];
+      }
+      mark = place;
+    }
+    marks.push({ at: Math.round(mark), period, sung: true });
+    mark = Math.round(mark + period);
+    singing = !Number.isNaN(at(note, mark));
+  }
+  const out = new Float32Array(x.length);
+  const cover = new Float32Array(x.length);
+  let nearest = 0;
+  let place = marks.length ? marks[0].at : 0;
+  while (place < x.length && marks.length) {
+    while (nearest + 1 < marks.length && Math.abs(marks[nearest + 1].at - place) <= Math.abs(marks[nearest].at - place)) nearest++;
+    const { at: from, period, sung } = marks[nearest];
+    const size = Math.round(period);
+    const start = Math.round(place);
+    for (let i = -size; i < size; i++) {
+      if (from + i < 0 || from + i >= x.length || start + i < 0 || start + i >= x.length) continue;
+      const window = 0.5 + 0.5 * Math.cos((Math.PI * i) / size);
+      out[start + i] += x[from + i] * window;
+      cover[start + i] += window;
+    }
+    const goal = sung ? at(target, from) : NaN;
+    place += sung && !Number.isNaN(goal) ? rate / toHz(goal) : period;
+  }
+  for (let i = 0; i < out.length; i++) out[i] /= Math.max(0.6, cover[i]);
+  return out;
+}
+
+// ---- The trial with a microphone: sing, see the notes, then hear the voice before and after.
+// Goes into live.js after tuner.js. Nothing is sent anywhere, the recording lives in this page only.
+
+const LONGEST = 15; // seconds of a recording
+const say = (ru, en) => (root.lang === 'en' ? en : ru);
+const MIC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+const PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+const HALT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>';
+// Collects the microphone in pieces of 1024 samples, away from the page.
+const TAP = `registerProcessor('tap', class extends AudioWorkletProcessor {
+  constructor() { super(); this.part = new Float32Array(1024); this.at = 0; }
+  process([input]) {
+    if (!input[0]) return true;
+    for (const one of input[0]) { this.part[this.at++] = one; if (this.at === 1024) { this.port.postMessage(this.part.slice()); this.at = 0; } }
+    return true;
+  }
+});`;
+
+class Sing {
+  constructor(box, voice) {
+    this.box = box;
+    this.voice = voice;
+    this.state = 'idle';
+    this.robot = true;
+    this.message = '';
+    this.heard = { level: 0.03, cents: 0, note: 9 };
+    voice.source = (t) => this.now(t);
+    box.innerHTML = '<div class="controls"></div><canvas class="phrase" aria-hidden="true" hidden></canvas><p class="say" role="status"></p>';
+    this.canvas = box.querySelector('canvas');
+    this.context = this.canvas.getContext('2d');
+    this.controls = box.querySelector('.controls');
+    this.status = box.querySelector('.say');
+    this.controls.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (button) this[button.dataset.do](button.dataset.with);
+    });
+    this.render();
+  }
+  get busy() {
+    return this.state === 'live' || Boolean(this.player);
+  }
+  set(state, message = '') {
+    this.state = state;
+    this.message = message;
+    this.render();
+    wake();
+  }
+  render() {
+    const button = (act, text, icon = '', kind = 'ghost', value = '') => `<button class="btn ${kind}" data-do="${act}"${value ? ` data-with="${value}"` : ''}>${icon}<span>${text}</span></button>`;
+    const { state } = this;
+    let html = '';
+    if (state === 'idle') html = button('start', say('Спеть в микрофон', 'Sing into the microphone'), MIC, 'primary');
+    if (state === 'asking') html = `<button class="btn primary" disabled>${MIC}<span>${say('Разрешите микрофон', 'Allow the microphone')}</span></button>`;
+    if (state === 'live') html = button('stop', `${say('Стоп', 'Stop')} <b class="clock">0:00</b>`, HALT, 'primary live');
+    if (state === 'work') html = `<button class="btn primary" disabled><span>${say('Подтягиваю ноты…', 'Tuning…')}</span></button>`;
+    if (state === 'done') {
+      const listen = (kind, text) => button('play', text, this.player && this.kind === kind ? HALT : PLAY, this.kind === kind && this.player ? 'primary' : kind === 'tuned' && !this.player ? 'primary' : 'ghost', kind);
+      const mode = (value, text) => `<button data-do="mode" data-with="${value}" class="${(value === 'robot') === this.robot ? 'on' : ''}">${text}</button>`;
+      html = `<div class="score"><b>${this.score}${say(' %', '%')}</b><span>${say('спето точно в ноты', 'sung right on the notes')}</span></div>
+        ${listen('sung', say('Как спето', 'As sung'))}${listen('tuned', say('С подтяжкой', 'Tuned'))}
+        <div class="pick">${mode('soft', say('Мягко', 'Gentle'))}${mode('robot', say('Робот', 'Robot'))}</div>
+        ${button('start', say('Спеть ещё раз', 'Sing again'), MIC)}`;
+    }
+    this.controls.innerHTML = html;
+    this.canvas.hidden = state !== 'live' && state !== 'done';
+    this.status.textContent = this.message || (state === 'live' ? say('Пойте, нота видна сразу.', 'Sing, the note shows at once.') : say('Небольшая проба прямо в браузере. Запись остаётся на вашем устройстве.', 'A small trial right in the browser. The recording stays on your device.'));
+    this.status.classList.toggle('bad', Boolean(this.message));
+  }
+
+  // The line of the phrase appears under the buttons: bring it into view.
+  show() {
+    this.box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+
+  // ---- Recording
+
+  async start() {
+    this.halt();
+    if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) {
+      this.set('idle', say('Здесь микрофон недоступен. Откройте сайт в Chrome или Safari.', 'No microphone here. Open the site in Chrome or Safari.'));
+      return;
+    }
+    this.set('asking');
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'play-and-record';
+      // Clean sound: the tools of phone calls spoil singing.
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+      const audio = new AudioContext();
+      this.recorder = audio;
+      await audio.resume();
+      const url = URL.createObjectURL(new Blob([TAP], { type: 'text/javascript' }));
+      await audio.audioWorklet.addModule(url);
+      URL.revokeObjectURL(url);
+      const tap = new AudioWorkletNode(audio, 'tap', { channelCount: 1, channelCountMode: 'explicit' });
+      this.rate = audio.sampleRate;
+      this.sound = new Float32Array(Math.ceil(LONGEST * this.rate));
+      this.length = 0;
+      this.scratch = new Float32Array(400);
+      this.trail = [];
+      this.loud = 0.01;
+      this.heard = { level: 0, cents: 0, note: 9 };
+      tap.port.onmessage = ({ data }) => {
+        if (this.state !== 'live') return;
+        const part = data.subarray(0, this.sound.length - this.length);
+        this.sound.set(part, this.length);
+        this.length += part.length;
+        this.hear();
+        if (this.length >= this.sound.length) this.stop();
+      };
+      audio.createMediaStreamSource(this.stream).connect(tap).connect(audio.destination); // the tap itself is silent
+      this.stream.getAudioTracks()[0].onended = () => { if (this.state === 'live') this.stop(); };
+      this.set('live');
+      this.show();
+    } catch (error) {
+      this.close();
+      const denied = error.name === 'NotAllowedError' || error.name === 'SecurityError';
+      this.set('idle', denied ? say('Микрофон не разрешён. Включите его для этого сайта в настройках браузера.', 'The microphone is not allowed. Turn it on for this site in the browser settings.')
+        : error.name === 'NotFoundError' ? say('Микрофон не найден.', 'No microphone was found.') : say('Микрофон не включился. Возможно, его занимает другая программа.', 'The microphone did not start. Another program may be using it.'));
+    }
+  }
+  close() {
+    for (const track of this.stream?.getTracks() || []) track.stop();
+    this.recorder?.close();
+    this.stream = this.recorder = null;
+  }
+  // The note of this moment, from the last 60 ms.
+  hear() {
+    const size = Math.round(this.rate * 0.06);
+    if (this.length < size) return;
+    const { x, rate } = thin(this.sound.subarray(this.length - size, this.length), this.rate);
+    const found = pitchAt(x, rate, x.length / 2, this.scratch);
+    this.loud = Math.max(this.loud * 0.999, found.level);
+    const level = clamp((found.level / this.loud) ** 0.7, 0, 1);
+    const at = this.length / this.rate;
+    const { heard } = this;
+    heard.level = near(heard.level, level, 0.021, 30);
+    if (found.hz) {
+      const note = toNote(found.hz);
+      const round = Math.round(note);
+      // A new letter only when it is heard twice, single wrong readings are not shown.
+      if (round === this.maybe) {
+        heard.note = ((round % 12) + 12) % 12;
+        heard.cents = (note - round) * 100;
+        this.trail.push([at, note]);
+      }
+      this.maybe = round;
+    } else heard.cents = near(heard.cents, 0, 0.021, 10);
+    const clock = this.controls.querySelector('.clock');
+    if (clock) clock.textContent = `0:${String(Math.floor(at)).padStart(2, '0')}`;
+    if (at > 3 && !this.trail.length && !this.message) {
+      this.message = say('Пока не слышу голос. Спойте ближе к микрофону.', 'I cannot hear a voice yet. Sing closer to the microphone.');
+      this.status.textContent = this.message;
+    } else if (this.message && this.trail.length) {
+      this.message = '';
+      this.status.textContent = say('Пойте, нота видна сразу.', 'Sing, the note shows at once.');
+    }
+  }
+  async stop() {
+    if (this.state !== 'live') return;
+    const { rate } = this;
+    let x = this.sound.slice(0, this.length);
+    this.set('work');
+    this.close();
+    await new Promise((ready) => { setTimeout(ready, 40); });
+    let found = listen(x, rate);
+    const first = found.note.findIndex((one) => !Number.isNaN(one));
+    const last = found.note.findLastIndex((one) => !Number.isNaN(one));
+    const { seconds, share } = accuracy(found.note);
+    this.sound = null;
+    if (seconds < 0.4) {
+      this.set('idle', say('Голоса почти не слышно. Попробуйте ещё раз, ближе к микрофону.', 'Hardly any voice was heard. Try again, closer to the microphone.'));
+      return;
+    }
+    // Without the silence around the phrase.
+    const [from, to] = [Math.max(0, first - 0.2 / HOP), Math.min(found.note.length, last + 0.35 / HOP)];
+    x = x.slice(Math.round(from * HOP * rate), Math.round(to * HOP * rate));
+    found = { note: found.note.slice(from, to), level: found.level.slice(from, to), loud: found.loud };
+    let top = 1e-4;
+    for (const one of x) top = Math.max(top, Math.abs(one));
+    const gain = Math.min(20, 0.85 / top);
+    for (let i = 0; i < x.length; i++) x[i] *= gain;
+    // Soft edges, so that the start and the end do not click.
+    const edge = Math.min(x.length >> 1, Math.round(rate * 0.01));
+    for (let i = 0; i < edge; i++) {
+      x[i] *= i / edge;
+      x[x.length - 1 - i] *= i / edge;
+    }
+    this.take = { x, found, ways: {} };
+    this.score = share;
+    this.way();
+    this.set('done');
+    this.show();
+  }
+  // The tuned voice of the chosen kind, made once.
+  way() {
+    const name = this.robot ? 'robot' : 'soft';
+    const { x, found, ways } = this.take;
+    if (!ways[name]) {
+      const { goal, out } = aim(found.note, this.robot);
+      ways[name] = { goal, note: out, x: retune(x, this.rate, found.note, out) };
+    }
+    return ways[name];
+  }
+
+  // ---- Listening
+
+  mode(name) {
+    this.robot = name === 'robot';
+    this.way();
+    if (this.player && this.kind === 'tuned') this.run('tuned', this.position());
+    else this.render();
+    wake();
+  }
+  play(kind) {
+    if (this.player && this.kind === kind) {
+      this.halt();
+      this.render();
+      return;
+    }
+    // Switching while it plays goes on from the same place, so the two are easy to compare.
+    this.run(kind, this.player ? this.position() : 0);
+  }
+  run(kind, from) {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    this.audio ??= new AudioContext();
+    this.audio.resume();
+    this.halt();
+    const sound = kind === 'tuned' ? this.way().x : this.take.x;
+    const buffer = this.audio.createBuffer(1, sound.length, this.rate);
+    buffer.copyToChannel(sound, 0);
+    const source = this.audio.createBufferSource();
+    const gain = this.audio.createGain();
+    const now = this.audio.currentTime;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(1, now + 0.015);
+    source.buffer = buffer;
+    source.connect(gain).connect(this.audio.destination);
+    source.onended = () => {
+      if (this.player?.source !== source) return;
+      this.player = null;
+      this.render();
+    };
+    source.start(0, from);
+    this.kind = kind;
+    this.player = { source, gain, begun: now - from };
+    this.render();
+    wake();
+  }
+  halt() {
+    if (!this.player) return;
+    const { source, gain } = this.player;
+    this.player = null;
+    const now = this.audio.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setTargetAtTime(0, now, 0.005);
+    source.stop(now + 0.04);
+  }
+  position() {
+    return clamp(this.audio.currentTime - this.player.begun, 0, this.take.x.length / this.rate);
+  }
+
+  // ---- Pictures
+
+  // What the big note shows. null: its own demo or the pointer.
+  now() {
+    if (this.state === 'live') return this.heard;
+    if (this.state !== 'done' || !this.player) return this.state === 'idle' ? null : { level: 0.03, cents: 0, note: this.heard.note };
+    const { found } = this.take;
+    const i = Math.min(found.note.length - 1, Math.floor(this.position() / HOP));
+    const notes = this.kind === 'tuned' ? this.way().note : found.note;
+    const level = clamp((found.level[i] / found.loud) ** 0.7, 0.03, 1);
+    if (Number.isNaN(notes[i])) return { ...this.heard, level: level * 0.4, cents: 0 };
+    const round = this.kind === 'tuned' ? this.way().goal[i] : Math.round(notes[i]);
+    this.heard = { level, cents: (notes[i] - round) * 100, note: ((round % 12) + 12) % 12 };
+    return this.heard;
+  }
+  // The phrase as a line: grey as sung, red where the tuner puts it.
+  draw() {
+    if (this.canvas.hidden) return;
+    const [w, h] = sizeOf(this.canvas);
+    if (!w) return;
+    const ratio = Math.min(devicePixelRatio, 2);
+    fit(this.canvas, w, h, ratio);
+    const c = this.context;
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.clearRect(0, 0, w, h);
+    const k = LOOK[skinName()];
+    const live = this.state === 'live';
+    const sung = live ? this.trail.map(([, note]) => note) : [...this.take.found.note].filter((one) => !Number.isNaN(one));
+    if (!sung.length) return;
+    // One short slip far away must not squeeze the whole phrase, so the outer 2 % may touch the edge.
+    sung.sort((a, b) => a - b);
+    const low = Math.floor(sung[Math.floor((sung.length - 1) * 0.02)]) - 1;
+    const high = Math.ceil(sung[Math.ceil((sung.length - 1) * 0.98)]) + 1;
+    const y = (note) => clamp(8 + ((high - note) / (high - low)) * (h - 16), 2, h - 2);
+    const left = 34;
+    c.font = `600 11px ${k.font}`;
+    c.textBaseline = 'middle';
+    c.textAlign = 'left';
+    const every = high - low > 20 ? 5 : high - low > 13 ? 3 : high - low > 7 ? 2 : 1;
+    for (let note = low + 1; note < high; note += every) {
+      c.fillStyle = rgba(k.ink, 0.13);
+      c.fillRect(left, y(note), w - left, 1);
+      c.fillStyle = rgba(k.ink, 0.5);
+      c.fillText(NOTES[((note % 12) + 12) % 12], 0, y(note));
+    }
+    const line = (points, color, size) => {
+      c.fillStyle = color;
+      c.strokeStyle = color;
+      c.lineWidth = size;
+      c.lineJoin = 'round';
+      if (k.dots) {
+        let next = -1;
+        for (const [x, note] of points) {
+          if (note === null || x < next) continue;
+          next = x + size + 2;
+          c.fillRect(x - size / 2, y(note) - size / 2, size, size);
+        }
+        return;
+      }
+      c.beginPath();
+      let open = false;
+      for (const [x, note] of points) {
+        if (note === null) open = false;
+        else if (open) c.lineTo(x, y(note));
+        else { c.moveTo(x, y(note)); open = true; }
+      }
+      c.stroke();
+    };
+    if (live) {
+      const points = [];
+      let before = 0;
+      for (const [at, note] of this.trail) {
+        if (at - before > 0.12) points.push([0, null]);
+        points.push([left + (at / LONGEST) * (w - left), note]);
+        before = at;
+      }
+      line(points, k.acc, 3);
+      return;
+    }
+    const count = this.take.found.note.length;
+    const points = (notes) => Array.from(notes, (note, i) => [left + (i / count) * (w - left), Number.isNaN(note) ? null : note]);
+    line(points(this.take.found.note), rgba(k.ink, 0.5), 2);
+    line(points(this.way().note), k.acc, 3);
+    if (this.player) {
+      c.fillStyle = k.ink;
+      c.fillRect(left + (this.position() / (count * HOP)) * (w - left) - 1, 0, 2, h);
+    }
+  }
+}
+
 
 // ---- Scrolling: read once for a picture, everything else follows it
 
@@ -864,6 +1455,13 @@ const moving = !still.matches;
 if (moving) root.classList.add('move');
 const tour = moving ? one('.tour', Tour)[0] : undefined;
 const things = [...one('.win', Window), ...one('canvas.voice', Voice), ...(moving ? one('.stage', Stage) : [])];
+const singer = things.find((thing) => thing instanceof Voice);
+if (singer) {
+  singer.sing = new Sing(document.querySelector('.sing'), singer);
+  new MutationObserver(() => singer.sing.render()).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  addEventListener('pagehide', () => { singer.sing.halt(); singer.sing.close(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) singer.sing.stop(); });
+}
 const seen = new Set();
 const watcher = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
@@ -904,23 +1502,23 @@ function frame(now) {
   pointer.y = near(pointer.y, pointer.ty, passed, 5);
   // A weak device gets a coarser background first, then the windows move in turns.
   slow = clamp(slow + (passed > 0.024 ? 1 : -0.4), 0, 90);
-  if (slow > 40 && field.quality > 1) [field.quality, slow] = [1, 0];
+  if (slow > 40 && field && field.quality > 1) [field.quality, slow] = [1, 0];
   const turns = slow > 60;
-  if (!turns || count % 2) field.draw(now / 1000, passed * (turns ? 2 : 1));
+  if (!turns || count % 2) field?.draw(now / 1000, passed * (turns ? 2 : 1));
   tour?.draw(now / 1000, passed);
   let turn = 0;
   for (const thing of seen) {
     if (turns && thing instanceof Window && (count + turn++) % 2) continue;
     thing.draw(now / 1000, passed);
   }
-  if (!document.hidden) requestAnimationFrame(frame);
+  if (!document.hidden && (moving || singer?.sing.busy)) requestAnimationFrame(frame);
   else [running, last] = [false, null];
 }
 // With "reduce motion" switched on in the system the pictures stand still at a loud moment.
 function wake() {
-  if (!moving) {
+  if (!moving && !singer?.sing.busy) {
     for (const thing of seen) {
-      if (thing instanceof Voice) thing.frames.fill({ level: 0.7, cents: 6 });
+      if (thing instanceof Voice && thing.sing.state === 'idle') thing.frames.fill({ level: 0.7, cents: 6 });
       if (thing instanceof Window) thing.shift = 0;
       thing.draw(1.4, 0);
     }
