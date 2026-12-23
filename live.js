@@ -276,6 +276,13 @@ void main() {
   // The background of the whole page: a field of dots (dark) or lines of height (light).
   field: `${HEAD}
 uniform vec2 heart; uniform float lift; uniform float rush; uniform float lines; uniform vec4 touch[8]; uniform vec4 hole; uniform float power;
+uniform vec4 words[8]; uniform float loud[8]; uniform float blocks;
+// The field is quiet behind words, so that they can be read: 1 on a text, 0 away from it.
+float quiet(vec2 p) {
+  float most = 0.0;
+  for (int i = 0; i < int(blocks); i++) most = max(most, loud[i] * (1.0 - smoothstep(4.0, 58.0, length(max(abs(p - words[i].xy) - words[i].zw, 0.0)))));
+  return most;
+}
 float touched(vec2 p) {
   float sum = 0.0;
   for (int i = 0; i < 8; i++) {
@@ -296,7 +303,7 @@ void main() {
     float f = d / 52.0 - t * 0.12 + hills * 1.15 + before(d / 330.0).x * 0.5 + touched(p) * 0.55;
     float width = fwidth(f);
     float line = clamp(0.5 + 0.55 * ratio - abs(fract(f) - 0.5) / max(width, 1e-4), 0.0, 1.0);
-    a = line * (0.05 + 0.1 * before(d / 330.0).x * exp(-d / 700.0) + 0.05 * rush + 0.1 * touched(p)) * smoothstep(0.55, 0.2, width);
+    a = (1.0 - 0.6 * quiet(p)) * line * (0.05 + 0.1 * before(d / 330.0).x * exp(-d / 700.0) + 0.05 * rush + 0.1 * touched(p)) * smoothstep(0.55, 0.2, width);
   } else {
     // Dots of the grid; scrolling stretches them into short streaks.
     vec2 q = vec2(p.x, p.y + lift);
@@ -305,9 +312,11 @@ void main() {
     float d = length(at - heart);
     float drift = max(0.0, sin(cell.x * 0.007 + t * 0.35) + sin(cell.y * 0.009 - t * 0.28 + cell.x * 0.003) - 0.9);
     float s = clamp(before(d / 330.0).x * exp(-d / 460.0) * 0.75 + touched(at) * 0.9 + drift * 0.2, 0.0, 1.0);
+    float calm = quiet(at);
+    s *= 1.0 - 0.94 * calm;
     vec2 off = q - cell;
     off.y = sign(off.y) * max(0.0, abs(off.y) - rush * 5.0);
-    a = (0.075 + 0.36 * s) * clamp((0.85 + 2.3 * s - length(off)) * ratio + 0.5, 0.0, 1.0);
+    a = (0.075 - 0.03 * calm + 0.36 * s) * clamp((0.85 + 2.3 * s - length(off)) * ratio + 0.5, 0.0, 1.0);
   }
   vec2 box = max(abs(p - hole.xy) - hole.zw, 0.0);
   a *= power * (hole.z > 0.0 ? smoothstep(0.0, 90.0, length(box)) : 1.0);
@@ -353,6 +362,7 @@ class Chip {
     for (const [key, value] of Object.entries(values)) {
       if (typeof value === 'number') gl.uniform1f(place(key), value);
       else if (key === 'past') gl.uniform2fv(place(key), value);
+      else if (key === 'loud') gl.uniform1fv(place(key), value);
       else if (value.length === 2) gl.uniform2fv(place(key), value);
       else if (value.length === 3) gl.uniform3fv(place(key), value);
       else gl.uniform4fv(place(key), value);
@@ -1329,7 +1339,7 @@ class Field {
     const skin = skinName();
     this.chip.draw('field', w, h, ratio, {
       t: rest(t, 6000), ink: INK[skin], past: history((age) => sung(t - age), 0.04), gap: 0.04, heart: this.heart, lift: scroll.y * 0.4,
-      rush: Math.min(1, Math.abs(scroll.speed) / 2600), lines: skin === 'ivory' ? 1 : 0, touch: this.flat, hole: hole(), power: w < 700 ? 0.8 : 1,
+      rush: Math.min(1, Math.abs(scroll.speed) / 2600), lines: skin === 'ivory' ? 1 : 0, touch: this.flat, hole: hole(), power: w < 700 ? 0.8 : 1, ...texts(h),
     });
   }
 }
@@ -1340,6 +1350,51 @@ function hole() {
   const [x, y, w, h] = voicePlace;
   return [x, y - scroll.y, w > 860 ? w * 0.3 : w / 2, h / 2 - 30];
 }
+// Where words stand on the page, joined into blocks: [left, top, right, bottom]. The texts of the tour move, so they are asked anew.
+let textPlaces = [];
+function findTexts() {
+  textPlaces = [...document.querySelectorAll('.ribbon')].map((element) => {
+    const area = element.getBoundingClientRect();
+    return [0, area.top + scrollY + 20, area.width, area.bottom + scrollY - 20];
+  });
+  const lines = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  while (lines.nextNode()) {
+    const node = lines.currentNode;
+    if (!node.data.trim() || node.parentElement.closest('nav,script,style,.win,.ribbon,.btn,.card,.touring .pin,[hidden]')) continue;
+    range.selectNodeContents(node);
+    const area = range.getBoundingClientRect();
+    if (!area.width || !area.height) continue;
+    // A section that has not come in yet stands 56 pixels lower.
+    const low = scrollY - (node.parentElement.closest('.late:not(.in)') ? 56 : 0);
+    const box = [area.left, area.top + low, area.right, area.bottom + low];
+    const last = textPlaces.at(-1);
+    if (last && box[1] - last[3] < 44 && last[1] - box[3] < 44 && box[0] < last[2] + 30 && last[0] < box[2] + 30) {
+      for (const i of [0, 1]) [last[i], last[i + 2]] = [Math.min(last[i], box[i]), Math.max(last[i + 2], box[i + 2])];
+    } else textPlaces.push(box);
+  }
+}
+const texts = (() => {
+  const words = new Float32Array(32);
+  const loud = new Float32Array(8);
+  return (h) => {
+    let blocks = 0;
+    const add = (left, top, right, bottom, power) => {
+      if (blocks === 8 || bottom < -60 || top > h + 60) return;
+      words.set([(left + right) / 2, (top + bottom) / 2, (right - left) / 2, (bottom - top) / 2], blocks * 4);
+      loud[blocks++] = power;
+    };
+    if (tour?.on) {
+      for (const { scene, words: text } of tour.scenes) {
+        if (scene.asleep) continue;
+        const area = text.getBoundingClientRect();
+        add(area.left, area.top, area.right, area.bottom, Math.min(1, Number(text.style.opacity || 1) * 2.5));
+      }
+    }
+    for (const [left, top, right, bottom] of textPlaces) add(left, top - scroll.y, right, bottom - scroll.y, 1);
+    return { words, loud, blocks };
+  };
+})();
 let heartPlaces = [];
 function heart(w, h) {
   let best = [w * 0.6, h * 0.5];
@@ -1402,7 +1457,7 @@ class Tour {
     this.scenes.forEach(({ scene, shot, words, giant }, i) => {
       const x = this.place - i;
       const come = ease((x + 0.66) / 0.42);
-      const go = ease((x - 0.27) / 0.4);
+      const go = wide ? ease((x - 0.27) / 0.4) : ease((x - 0.2) / 0.3);
       const seen = come * (1 - go);
       const asleep = seen < 0.004;
       if (asleep !== scene.asleep) {
@@ -1412,9 +1467,9 @@ class Tour {
       if (asleep) return;
       const sway = wide ? Math.sin(t * 0.6 + i) * 0.8 : 0;
       shot.style.opacity = Math.min(1, seen * 2.2).toFixed(3);
-      shot.style.transform = `translate3d(0,${((1 - come) * 46 - go * 38).toFixed(2)}vh,0) rotateX(${((1 - come) * 52 - go * 34 - pointer.y * 5 + lean * 0.5).toFixed(2)}deg) rotateY(${(wide ? pointer.x * 8 - 6 + sway : 0).toFixed(2)}deg) scale(${(0.7 + 0.3 * come - 0.14 * go).toFixed(4)})`;
+      shot.style.transform = `translate3d(0,${((1 - come) * (wide ? 46 : 14) - go * (wide ? 38 : 9)).toFixed(2)}vh,0) rotateX(${((1 - come) * 52 - go * 34 - pointer.y * 5 + lean * 0.5).toFixed(2)}deg) rotateY(${(wide ? pointer.x * 8 - 6 + sway : 0).toFixed(2)}deg) scale(${(0.7 + 0.3 * come - 0.14 * go).toFixed(4)})`;
       // One text leaves before the next one comes, so they never lie over each other.
-      const enter = ease((x + 0.5) / 0.26);
+      const enter = ease((x + (wide ? 0.5 : 0.46)) / 0.24);
       const leave = ease((x - 0.24) / 0.26);
       words.style.opacity = (enter * (1 - leave)).toFixed(3);
       words.style.transform = `translate3d(0,${((1 - enter) * 70 - leave * 70).toFixed(1)}px,0)`;
@@ -1476,6 +1531,7 @@ function measure() {
   view = [innerWidth, innerHeight];
   root.style.setProperty('--nav', `${document.querySelector('nav').offsetHeight}px`);
   tour?.measure();
+  if (moving) findTexts();
   heartPlaces = [...document.querySelectorAll('.stage .s1 .win, .hero.one .win, .frame .win')].map((element) => {
     const area = element.getBoundingClientRect();
     return { x: area.left + area.width / 2, y: area.top + scrollY + area.height / 2 };
@@ -1576,7 +1632,10 @@ document.addEventListener('visibilitychange', wake);
 new MutationObserver(() => { measure(); wake(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['class'] });
 measure();
-if (moving) appear();
+if (moving) {
+  appear();
+  setTimeout(measure, 2000); // the first screen has come in
+}
 // An address with a section opens at that section at once; smooth scrolling is for clicks.
 addEventListener('load', () => {
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
