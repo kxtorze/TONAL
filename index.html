@@ -3,199 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TONAL — тональность, темп и вокал</title>
-<meta name="description" content="TONAL: бесплатное приложение для анализа тональности и BPM и плагины TONAL Key и TONAL Tune для Windows. Standalone, VST3, CLAP.">
-<meta property="og:title" content="TONAL — key, tempo and vocals">
-<meta property="og:description" content="Free key and BPM analysis app with TONAL Key and TONAL Tune plug-ins for Windows. Standalone, VST3, CLAP.">
-<meta property="og:image" content="img/app-en.webp">
-<meta name="theme-color" content="#121219">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='.15' x2='.85' y1='.1' y2='.9'%3E%3Cstop stop-color='%236ce2fb'/%3E%3Cstop offset='1' stop-color='%23a36afe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 3 37 20 20 37 3 20Z' fill='%23171721' stroke='url(%23g)' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M14 18v4m6-10v16m6-12v8' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>TONAL: тональность, аккорды и голос</title>
+<meta name="description" content="TONAL: бесплатное приложение для анализа тональности и BPM и плагины TONAL Key, TONAL Tune и TONAL Chords для Windows и Linux. Standalone, VST3, CLAP.">
+<meta property="og:title" content="TONAL: key, chords and vocals">
+<meta property="og:description" content="Free key and BPM analysis app with TONAL Key, TONAL Tune and TONAL Chords plug-ins for Windows and Linux. Standalone, VST3, CLAP.">
+<meta property="og:image" content="https://kxtorze.github.io/TONAL/img/app-matrix-en.webp">
+<meta name="theme-color" content="#2a2a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 37 20 20 37 3 20Z' fill='%23fbf7ec' stroke='%23d03a27' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M14 18v4m6-10v16m6-12v8' stroke='%231f1e1a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('tonal-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><div class="wrap">
- <a class="brand" href="#top"><svg viewBox="0 0 40 40"><defs><linearGradient id="g" x1=".15" x2=".85" y1=".1" y2=".9"><stop stop-color="#6ce2fb"/><stop offset="1" stop-color="#a36afe"/></linearGradient></defs><path d="M20 3 37 20 20 37 3 20Z" fill="#171721" stroke="url(#g)" stroke-width="3.6" stroke-linejoin="round"/><path d="M14 18v4m6-10v16m6-12v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>TONAL</a>
- <div class="links">
-  <a href="#products" data-i="nav1">Продукты</a>
-  <a href="#flow" data-i="nav2">Key + Tune</a>
-  <a href="#chop">Chop</a>
-  <a href="#install" data-i="nav3">Установка</a>
-  <a href="#faq" data-i="nav4">Вопросы</a>
-  <a href="legal.html#privacy" data-i="nav5">Конфиденциальность</a>
- </div>
+ <a class="brand" href="index.html"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linejoin="round"/><path d="M14 18v4m6-10v16m6-12v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>TONAL</a>
+ <div class="links"><a href="app.html"><span data-i="t1">Приложение</span></a><a href="key.html">Key</a><a href="tune.html">Tune</a><a href="chords.html">Chords</a><a href="chop.html">Chop</a><a href="index.html#install"><span data-i="t2">Установка</span></a><a href="index.html#faq"><span data-i="t3">Вопросы</span></a></div>
+ <button class="theme" id="theme" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></button>
  <div class="lang"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
  <a class="gh" href="https://github.com/kxtorze/TONAL" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><canvas class="field" aria-hidden="true"></canvas><div class="wrap">
  <div>
-  <div class="kicker" data-i="kick">Бесплатно · без регистрации</div>
-  <h1 data-i="h1">Хватит подбирать ноты <em>на слух.</em></h1>
-  <p class="lead" data-i="lead">TONAL сам определяет тональность бита и подстраивает под неё голос. Прямо в FL Studio, Ableton и других DAW с VST3 или CLAP.</p>
-  <div class="cta">
-   <a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="dl">Скачать бесплатно</span><small class="ver">Версия 0.15.0 · Windows x64</small></span></a>
-   <a class="btn ghost" href="#flow" data-i="how">Как это работает</a>
-  </div>
-  <div class="meta"><span class="chip">Windows 10 / 11 x64</span><span class="chip">Standalone</span><span class="chip">VST® 3</span><span class="chip">CLAP</span><span class="chip" data-i="langs">4 языка</span></div>
+  <div data-i="t4" class="kicker">Бесплатно · без регистрации</div>
+  <h1 data-i="t5">Хватит подбирать ноты <em>на слух.</em></h1>
+  <p data-i="t6" class="lead">TONAL слышит, в какой тональности песня и какие в ней аккорды. Голос подтягивается к нотам, гармония уходит в MIDI. В FL Studio, Ableton и других DAW с VST3 или CLAP.</p>
+  <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t7">Скачать бесплатно</span><small class="ver">Версия 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t8">Для Linux</span><small><span data-i="t9">бета</span></small></span></a></div>
+  <div class="meta"><span class="chip">Windows 10 / 11</span><span class="chip">Linux</span><span class="chip">Standalone</span><span class="chip">VST® 3</span><span class="chip">CLAP</span><span data-i="t10" class="chip">4 языка</span></div>
  </div>
- <div class="stage">
-  <img class="s0" data-src="app" alt="TONAL">
-  <img class="s2" data-src="key-sent" alt="TONAL Key">
-  <img class="s1" data-src="tune" alt="TONAL Tune">
- </div>
+ <div class="stage"><a class="s0" href="app.html"><img data-src="app" alt="TONAL"></a><a class="s2" href="key.html"><span class="win"><img data-src="key" alt="TONAL Key"><i hidden><canvas aria-hidden="true"></canvas></i></span></a><a class="s1" href="tune.html"><span class="win"><img data-src="tune" alt="TONAL Tune"><i hidden><canvas aria-hidden="true"></canvas></i></span></a></div>
 </div></header>
 
 <section id="products"><div class="wrap">
- <div class="head"><div class="kicker" data-i="pk">Три инструмента</div><h2 data-i="ph">Одна установка, три инструмента</h2><p class="sub" data-i="ps">Приложение для работы с файлами и два плагина для DAW. Ставьте всё сразу или только то, что нужно.</p></div>
- <div class="three">
-  <div class="card product"><img data-src="app" alt=""><div class="tag">Standalone</div><h3>TONAL</h3><p data-i="p1">Анализ папки треков: тональность, Camelot и BPM в одной таблице.</p>
-   <ul class="ok"><li data-i="p1a">Перетащите папку, анализ начнётся сразу</li><li data-i="p1b">Волна с номерами тактов и прослушивание</li><li data-i="p1c">Переименование файлов и запись тегов</li></ul></div>
-  <div class="card product"><img data-src="key" alt=""><div class="tag">VST3 · CLAP</div><h3>TONAL <span>Key</span></h3><p data-i="p2">Определяет тональность дорожки или файла прямо в проекте.</p>
-   <ul class="ok"><li data-i="p2a">Слушает дорожку, открывает файл или выбор вручную</li><li data-i="p2b">Показывает основную и параллельную тональность</li><li data-i="p2c">Одной кнопкой отправляет её в Tune</li></ul></div>
-  <div class="card product"><img data-src="tune" alt=""><div class="tag">VST3 · CLAP</div><h3>TONAL <span>Tune</span></h3><p data-i="p3">Подтягивает голос к нотам выбранной тональности.</p>
-   <ul class="ok"><li data-i="p3a">От мягкой подстройки до эффекта «робот»</li><li data-i="p3b">Pitch и Formant ±12, Mix</li><li data-i="p3c">Нулевая задержка, можно писать сразу через плагин</li></ul></div>
+ <div class="head"><div data-i="t11" class="kicker">Четыре инструмента, бесплатно</div><h2 data-i="t12">Четыре инструмента. Все бесплатно.</h2><p data-i="t13" class="sub">Приложение для файлов и три плагина для DAW. Ставьте всё сразу или только то, что нужно.</p></div>
+ <div class="four"><a class="card product app" href="app.html"><div class="window"><img data-src="app" alt="TONAL"></div><div class="words"><div class="tag">Standalone</div><h3>TONAL</h3><p data-i="t17" class="line">Тональность и BPM всей папки за один заход</p><ul class="ok"><li data-i="t14">Тональность, Camelot и BPM в одной таблице</li><li data-i="t15">Волна с тактами и прослушивание</li><li data-i="t16">Тональность и BPM в имя файла или теги</li></ul><span class="more"><span data-i="t18">Подробнее</span> <i>→</i></span></div></a><a class="card product key" href="key.html"><div class="window"><span class="win"><img data-src="key" alt="TONAL Key"><i hidden><canvas aria-hidden="true"></canvas></i></span></div><div class="words"><div class="tag">VST3 · CLAP</div><h3>TONAL <span>Key</span></h3><p data-i="t22" class="line">Слушает бит и знает, в каких он нотах</p><ul class="ok"><li data-i="t19">Тональность за 15-20 секунд проигрывания</li><li data-i="t20">Запоминает аккорды песни</li><li data-i="t21">Передаёт их другим плагинам TONAL</li></ul><span class="more"><span data-i="t23">Подробнее</span> <i>→</i></span></div></a><a class="card product tune" href="tune.html"><div class="window"><span class="win"><img data-src="tune" alt="TONAL Tune"><i hidden><canvas aria-hidden="true"></canvas></i></span></div><div class="words"><div class="tag">VST3 · CLAP</div><h3>TONAL <span>Tune</span></h3><p data-i="t27" class="line">Подтягивает голос к нотам песни</p><ul class="ok"><li data-i="t24">От мягкой подстройки до «робота»</li><li data-i="t25">По гамме, по аккордам песни или по MIDI</li><li data-i="t26">Показывает, какие ноты спеты мимо</li></ul><span class="more"><span data-i="t28">Подробнее</span> <i>→</i></span></div></a><a class="card product chords" href="chords.html"><div class="window"><img data-src="chords" alt="TONAL Chords"></div><div class="words"><div class="tag">Standalone · VST3 · CLAP</div><h3>TONAL <span>Chords</span></h3><p data-i="t32" class="line">Достаёт аккорды из готовой песни</p><ul class="ok"><li data-i="t29">Луп на 2, 4 или 8 тактов</li><li data-i="t30">Слушайте поверх песни или играйте сами</li><li data-i="t31">MIDI на дорожку синтезатора перетаскиванием</li></ul><span class="more"><span data-i="t33">Подробнее</span> <i>→</i></span></div></a></div>
+ <a class="card teaser" href="chop.html"><span data-i="t34">TONAL Chop: отдельная платная программа для нарезки голоса. В разработке.</span><span class="more"><span data-i="t35">Подробнее</span> <i>→</i></span></a>
+</div></section>
+
+<section id="voice"><div class="wrap">
+ <div class="head"><div data-i="t36" class="kicker">TONAL Tune</div><h2 data-i="t37">Так Tune видит голос</h2><p data-i="t38" class="sub">Проведите по картинке: вправо и влево меняется нота, выше голос громче.</p></div>
+ </div><canvas class="voice" aria-hidden="true"></canvas></section>
+
+<section id="system"><div class="wrap">
+ <div class="flow"><div>
+  <div data-i="t39" class="kicker">Одна система</div><h2 data-i="t40">Плагины знают друг о друге</h2><p data-i="t41" class="sub">Один плагин услышал песню, остальные подстроились. Достаточно выбрать одну и ту же букву группы.</p>
+  <div class="steps" style="margin-top:28px">
+   <div class="step"><div><b data-i="t42">Key на бит, Tune на вокал</b><span data-i="t43">Группа A у обоих уже выбрана.</span></div></div>
+   <div class="step"><div><b data-i="t44">Проиграйте песню</b><span data-i="t45">Key найдёт тональность за 15-20 секунд и запомнит аккорды.</span></div></div>
+   <div class="step"><div><b data-i="t46">Отправьте одной кнопкой</b><span data-i="t47">Tune возьмёт тональность. Включите «По аккордам трека», и голос пойдёт за гармонией.</span></div></div>
+  </div></div>
+  <a class="frame" href="tune.html"><span class="win"><img data-src="tune-voice" alt="TONAL Tune"><i hidden><canvas aria-hidden="true"></canvas></i></span></a>
+ </div>
+ <div class="links4">
+  <a class="card" href="key.html"><b>Key <i>→</i> Tune</b><span data-i="t48">Тональность и аккорды песни.</span></a>
+  <a class="card" href="chords.html"><b>Chords <i>→</i> Tune</b><span data-i="t49">Тональность песни одним щелчком.</span></a>
+  <a class="card" href="tune.html"><b>Tune <i>→</i> Chop</b><span data-i="t50">Спетая фраза сразу готова к нарезке.</span></a>
+  <a class="card" href="chop.html"><b>Key <i>→</i> Chop</b><span data-i="t51">Нарезка звучит в аккордах песни.</span></a>
  </div>
 </div></section>
 
-<section id="flow"><div class="wrap flow">
- <div>
-  <div class="kicker" data-i="fk">Key + Tune</div>
-  <h2 data-i="fh">От бита к вокалу за минуту</h2>
-  <p class="sub" data-i="fs">Key и Tune связаны группой A–D. Key находит тональность бита и передаёт её в Tune той же группы.</p>
-  <div class="steps" style="margin-top:30px">
-   <div class="step"><div><b data-i="f1">Key на бит</b><span data-i="f1s">Вставьте TONAL Key на дорожку с битом или на мастер.</span></div></div>
-   <div class="step"><div><b data-i="f2">Tune на вокал</b><span data-i="f2s">Вставьте TONAL Tune на вокал и выберите ту же группу.</span></div></div>
-   <div class="step"><div><b data-i="f3">Слушать</b><span data-i="f3s">Включите проект на 15–20 секунд, Key определит тональность.</span></div></div>
-   <div class="step"><div><b data-i="f4">Отправить</b><span data-i="f4s">Нажмите «Отправить в TONAL Tune», и вокал подтянется к нотам бита.</span></div></div>
-  </div>
- </div>
- <div class="pair"><img class="a" data-src="key-sent" alt="TONAL Key"><img class="b" data-src="tune" alt="TONAL Tune"></div>
+<section id="chords"><div class="wrap split">
+ <a class="frame" href="chords.html"><img data-src="chords" alt="TONAL Chords"></a>
+ <div><div class="kicker">TONAL Chords</div><h2 data-i="t52">Из песни в свой луп</h2><p data-i="t53" class="sub">Загрузите готовый трек: нейросеть найдёт такты и аккорды, получится луп на 2, 4 или 8 тактов. Где TONAL не уверен, он пишет «Проверьте на слух».</p>
+  <div class="cta"><a class="btn ghost" href="chords.html"><span class="more"><span data-i="t54">Подробнее</span> <i>→</i></span></a></div></div>
 </div></section>
 
-<section><div class="wrap split">
- <div><img class="shot" id="palimg" data-src="app" alt="TONAL"><div class="pals" id="pals"></div></div>
- <div>
-  <div class="kicker">TONAL Standalone</div>
-  <h2 data-i="ah">Вся папка с битами в одной таблице</h2>
-  <p class="sub" data-i="as">Анализ работает без интернета. Пока идёт очередь, готовые треки уже можно слушать.</p>
-  <div class="grid4">
-   <div class="card mini"><b>Camelot</b><span data-i="a1">Коды для сведения рядом с тональностью.</span></div>
-   <div class="card mini"><b>BPM ×2 / ÷2</b><span data-i="a2">Исправление удвоенного или половинного темпа.</span></div>
-   <div class="card mini"><b data-i="a3t">Имена и теги</b><span data-i="a3">Допишет тональность и BPM в имя файла или теги.</span></div>
-   <div class="card mini"><b data-i="a4t">8 палитр волны</b><span data-i="a4">Цвета показывают басы, середину и верх.</span></div>
-  </div>
-  <p class="sub" style="margin-top:18px;font-size:14px">mp3 · wav · flac · m4a · aif · aiff · ogg · opus · webm</p>
- </div>
+<section id="files"><div class="wrap split right">
+ <div><div class="kicker">TONAL</div><h2 data-i="t55">Вся папка с битами в одной таблице</h2><p data-i="t56" class="sub">Тональность, Camelot и BPM каждого трека. Без интернета. Готовые уже можно слушать, пока идёт очередь.</p>
+  <div class="cta"><a class="btn ghost" href="app.html"><span class="more"><span data-i="t57">Подробнее</span> <i>→</i></span></a></div></div>
+ <a class="frame" href="app.html"><img data-src="app" alt="TONAL"></a>
 </div></section>
 
-<section><div class="wrap split">
- <div>
-  <div class="kicker">TONAL Tune</div>
-  <h2 data-i="th">Скорость решает характер</h2>
-  <p class="sub" data-i="ts">Один регулятор Speed ведёт от естественной подстройки к жёсткому эффекту. По умолчанию 30 мс: ровно и без роботизации.</p>
-  <div class="speed">
-   <div><b>0</b><span data-i="t1">«Робот», мгновенная коррекция</span></div>
-   <div><b>3–10</b><span data-i="t2">Чётко, почти без вибрато</span></div>
-   <div><b>20–30</b><span data-i="t3">Ровно и естественно</span></div>
-   <div><b>50+</b><span data-i="t4">Мягко, только грубые ошибки</span></div>
-  </div>
-  <ul class="ok" style="margin-top:22px"><li data-i="t5">Строй 432 / 440 / 442 Гц</li><li data-i="t6">Ноты: по гамме, пентатоника или одна нота</li><li data-i="t7">Двойной щелчок возвращает значение по умолчанию</li></ul>
- </div>
- <div><img class="shot" data-src="tune-adv" alt="TONAL Tune" style="max-width:460px;margin-left:auto"></div>
-</div></section>
-
-<section id="chop"><div class="wrap">
- <div class="head"><div class="kicker">TONAL Chop <span class="soon" data-i="soon">В разработке</span></div><h2 data-i="chh">Нарезка лупов и ритмический гейт</h2><p class="sub" data-i="chs">Следующий продукт TONAL: режет луп или вокал на кусочки и собирает из них новый ритм. Это отдельная программа, в бесплатный TONAL она не входит.</p></div>
- <div class="chop">
-  <img class="shot" data-src="chop" alt="TONAL Chop">
-  <div>
-   <div class="card product"><div class="tag" data-i="ch1t">Приложение и инструмент</div><h3>TONAL <span>Chop</span></h3>
-    <ul class="ok"><li data-i="ch1a">До 25 срезов, каждый на своей клавише</li><li data-i="ch1b">Ритм из четырёх слоёв: гейт, ноты, форманта, повтор</li><li data-i="ch1c">Шесть эффектов и запись в WAV</li></ul></div>
-   <div class="card product"><img data-src="chop-fx" alt="TONAL Chop FX"><div class="tag" data-i="ch2t">Эффект на дорожку</div><h3>TONAL <span>Chop FX</span></h3>
-    <ul class="ok"><li data-i="ch2a">48 рисунков гейта в темпе проекта</li><li data-i="ch2b">Семь эффектов, порядок меняется перетаскиванием</li></ul></div>
-  </div>
- </div>
-</div></section>
+<section id="chop"><div class="wrap"><a class="card wide" href="chop.html">
+ <div><div class="kicker">TONAL Chop <span data-i="t58" class="soon">Платный · в разработке</span></div><h2 data-i="t59">Из голоса в новый ритм</h2><p data-i="t60" class="sub">Режет голос или луп на кусочки, сам находит слоги и собирает ритм из четырёх слоёв: гейт, ноты, форманта, повтор. Ритм можно напеть или настучать, ноты идут за аккордами песни.</p><span class="more"><span data-i="t61">Подробнее</span> <i>→</i></span></div>
+ <div class="frame"><span class="win"><img data-src="chop" alt="TONAL Chop"><i hidden><canvas aria-hidden="true"></canvas></i></span></div>
+</a></div></section>
 
 <section id="install"><div class="wrap">
- <div class="head"><div class="kicker" data-i="ik">Установка</div><h2 data-i="ih">Скачать, выбрать, готово</h2><p class="sub" data-i="is">Один установщик. Права администратора не нужны, всё ставится в профиль пользователя.</p></div>
+ <div class="head"><div data-i="t62" class="kicker">Установка</div><h2 data-i="t63">Скачать, выбрать, готово</h2><p data-i="t64" class="sub">Права администратора не нужны, всё ставится в профиль пользователя.</p></div>
  <div class="install">
-  <div class="card">
-   <div class="steps">
-    <div class="step"><div><b data-i="i1">Скачайте установщик</b><span data-i="i1s">Последняя версия всегда по кнопке «Скачать».</span></div></div>
-    <div class="step"><div><b data-i="i2">Выберите компоненты</b><span data-i="i2s">Standalone, VST3, CLAP в любом сочетании.</span></div></div>
-    <div class="step"><div><b data-i="i3">Пересканируйте плагины</b><span data-i="i3s">Key и Tune появятся у производителя TONAL.</span></div></div>
-    <div class="step"><div><b data-i="i4">Нажмите F1</b><span data-i="i4s">В приложении и плагинах откроется руководство.</span></div></div>
-   </div>
+  <div class="card"><h3>Windows</h3><div class="steps">
+   <div class="step"><div><b data-i="t65">Скачайте установщик</b><span data-i="t66">Последняя версия всегда по кнопке «Скачать».</span></div></div>
+   <div class="step"><div><b data-i="t67">Выберите компоненты</b><span data-i="t68">Standalone, VST3, CLAP в любом сочетании.</span></div></div>
+   <div class="step"><div><b data-i="t69">Обновите список плагинов</b><span data-i="t70">Key, Tune и Chords появятся у производителя TONAL.</span></div></div>
+   <div class="step"><div><b data-i="t71">Нажмите F1</b><span data-i="t72">В любом окне TONAL откроется руководство.</span></div></div>
+  </div></div>
+  <div class="card"><table>
+   <tr><th data-i="t73">Что</th><th data-i="t74">Куда</th></tr>
+   <tr><td data-i="t75">Приложения</td><td><code>%LOCALAPPDATA%\Programs\TONAL\App</code></td></tr>
+   <tr><td>VST3</td><td><code>%LOCALAPPDATA%\Programs\Common\VST3\TONAL</code></td></tr>
+   <tr><td>CLAP</td><td><code>%LOCALAPPDATA%\Programs\Common\CLAP\TONAL</code></td></tr></table>
+   <p data-i="t76" class="sub" style="font-size:14px;margin-top:16px">Нужно: Windows 10 или 11 (64 бита). Для плагинов: 64-битная DAW с VST3 или CLAP и WebView2 Runtime (в Windows 11 уже есть). Удаление: Параметры Windows › Приложения › TONAL.</p>
   </div>
-  <div class="card">
-   <table>
-    <tr><th data-i="c1">Что</th><th data-i="c2">Куда</th></tr>
-    <tr><td data-i="c3">Приложение</td><td><code>%LOCALAPPDATA%\Programs\TONAL\App</code></td></tr>
-    <tr><td>VST3</td><td><code>%LOCALAPPDATA%\Programs\Common\VST3\TONAL</code></td></tr>
-    <tr><td>CLAP</td><td><code>%LOCALAPPDATA%\Programs\Common\CLAP\TONAL</code></td></tr>
-   </table>
-   <p class="sub" style="font-size:14px;margin-top:16px" data-i="req">Нужно: Windows 10 или 11 (64 бита). Для плагинов: 64-битная DAW с VST3 или CLAP и WebView2 Runtime (в Windows 11 уже есть). Удаление: Параметры Windows › Приложения › TONAL.</p>
-  </div>
- </div>
+  <div class="card"><h3>Linux <span class="soon"><span data-i="t77">бета</span></span></h3><div class="steps">
+   <div class="step"><div><b data-i="t78">Скачайте и распакуйте архив</b><span data-i="t79">Кнопка «Для Linux», файл .tar.gz.</span></div></div>
+   <div class="step"><div><b data-i="t80">Запустите установку</b><span data-i="t81">В папке архива: <code>./install.sh</code>. Права root не нужны.</span></div></div>
+   <div class="step"><div><b data-i="t82">Обновите список плагинов</b><span data-i="t83">Приложения появятся в меню, плагины в DAW.</span></div></div>
+  </div></div>
+  <div class="card"><table>
+   <tr><th data-i="t84">Что</th><th data-i="t85">Куда</th></tr>
+   <tr><td data-i="t86">Приложения</td><td><code>~/.local/share/TONAL</code></td></tr>
+   <tr><td>VST3</td><td><code>~/.vst3/TONAL</code></td></tr>
+   <tr><td>CLAP</td><td><code>~/.clap/TONAL</code></td></tr></table>
+   <p data-i="t87" class="sub" style="font-size:14px;margin-top:16px">Нужно: Ubuntu 22.04, Debian 12, Fedora 36 или новее (64 бита), WebKitGTK и GStreamer. Если чего-то не хватает, установщик покажет команду. Удаление: <code>~/.local/share/TONAL/uninstall.sh</code>.</p>
+  </div></div>
  <div class="docs">
-  <a class="card doc" href="docs/TONAL-Manual-RU.pdf"><div class="ico">PDF</div><div><b data-i="d1">Руководство на русском</b><span data-i="dsz">17 страниц · 3 МБ</span></div></a>
-  <a class="card doc" href="docs/TONAL-Manual-EN.pdf"><div class="ico">PDF</div><div><b>User Guide in English</b><span data-i="dsz2">17 страниц · 3 МБ</span></div></a>
+  <a class="card doc" href="docs/TONAL-Manual-RU.pdf"><div class="ico">PDF</div><div><b>Руководство на русском</b><span data-i="t88">20 страниц · 4 МБ</span></div></a>
+  <a class="card doc" href="docs/TONAL-Manual-EN.pdf"><div class="ico">PDF</div><div><b>User Guide in English</b><span data-i="t89">20 страниц · 4 МБ</span></div></a>
  </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
- <div class="head"><div class="kicker" data-i="qk">Вопросы</div><h2 data-i="qh">Частые вопросы</h2></div>
- <details><summary data-i="q1">TONAL правда бесплатный?</summary><p data-i="a1q">Да. Приложение и оба плагина бесплатны, без регистрации и пробных периодов.</p></details>
- <details><summary data-i="q2">Какие DAW поддерживаются?</summary><p data-i="a2q">Любая 64-битная DAW для Windows с VST3 или CLAP: FL Studio, Ableton Live, Cubase, Studio One, Reaper, Bitwig Studio и другие. В одном проекте у каждого экземпляра выбирайте один формат.</p></details>
- <details><summary data-i="q3">Плагинов нет в списке DAW</summary><p data-i="a3q">Запустите поиск новых плагинов. Проверьте, что при установке был отмечен нужный формат и что папка VST3 или CLAP есть в путях DAW. Если окно плагина пустое, установите Microsoft Edge WebView2 Runtime.</p></details>
- <details><summary data-i="q4">Как обновиться?</summary><p data-i="a4q">Нажмите на логотип TONAL в приложении или плагине и выберите «Проверить обновления». Откроется этот сайт, кнопка «Скачать» всегда даёт последнюю версию. Новый установщик ставится поверх старого.</p></details>
- <details><summary data-i="q5">Нужен ли интернет?</summary><p data-i="a5q">Нет. Анализ и обработка звука идут на вашем компьютере, файлы никуда не отправляются. Подробнее в <a href="legal.html#privacy">политике конфиденциальности</a>.</p></details>
+ <div class="head"><h2 data-i="t90">Частые вопросы</h2></div>
+ <details><summary data-i="t91">TONAL правда бесплатный?</summary><p data-i="t92">Да. Приложение и плагины Key, Tune и Chords бесплатны, без регистрации и пробных периодов. Платным будет только TONAL Chop, это отдельная программа.</p></details>
+ <details><summary data-i="t93">Какие DAW поддерживаются?</summary><p data-i="t94">На Windows любая 64-битная DAW с VST3 или CLAP: FL Studio, Ableton Live, Cubase, Studio One, Reaper, Bitwig Studio и другие. На Linux DAW с поддержкой VST3 или CLAP, например Reaper или Bitwig Studio.</p></details>
+ <details><summary data-i="t95">Насколько точно Chords слышит аккорды?</summary><p data-i="t96">Обычные мажорные и минорные аккорды он чаще всего находит верно. Если программа сомневается, под аккордом написано «Проверьте на слух», и его можно заменить щелчком. Мелодию и партии отдельных инструментов Chords не выписывает.</p></details>
+ <details><summary data-i="t97">Есть ли версия для Linux?</summary><p data-i="t98">Да, с версии 0.16.0: приложение и плагины Key, Tune и Chords. Пока это бета. Если что-то не работает, напишите на странице проекта на GitHub.</p></details>
+ <details><summary data-i="t99">Плагинов нет в списке DAW</summary><p data-i="t100">Запустите поиск новых плагинов. Проверьте, что при установке был отмечен нужный формат и что папка VST3 или CLAP есть в путях DAW. Если окно плагина пустое, установите Microsoft Edge WebView2 Runtime (Windows) или WebKitGTK (Linux).</p></details>
+ <details><summary data-i="t101">Как обновиться?</summary><p data-i="t102">Скачайте новый установщик и поставьте его поверх старой версии. Настройки и проекты сохранятся.</p></details>
+ <details><summary data-i="t103">Нужен ли интернет?</summary><p data-i="t104">Нет. Анализ и обработка звука идут на вашем компьютере, файлы никуда не отправляются. Подробнее в <a href="legal.html#privacy">политике конфиденциальности</a>.</p></details>
 </div></section>
 
 <section class="final"><div class="wrap"><div class="card">
- <h2 data-i="zh">Попробуйте на своём следующем бите</h2>
- <p class="sub" style="margin:0 auto 28px" data-i="zs">Установка занимает меньше минуты.</p>
- <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="dl">Скачать бесплатно</span><small class="ver">Версия 0.15.0 · Windows x64</small></span></a>
- <a class="btn ghost" href="https://github.com/kxtorze/TONAL/releases/latest" data-i="notes">Что нового</a></div>
+ <h2 data-i="t105">Попробуйте на своём следующем бите</h2>
+ <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t106">Скачать бесплатно</span><small class="ver">Версия 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t107">Для Linux</span><small><span data-i="t108">бета</span></small></span></a></div>
 </div></div></section>
 
 <footer><div class="wrap">
- <div>© 2026 TONAL <span class="vtxt">0.15.0</span><div class="flinks"><a href="legal.html#privacy" data-i="lp">Конфиденциальность</a><a href="legal.html#terms" data-i="lt">Условия использования</a><a href="https://github.com/kxtorze/TONAL">GitHub</a></div></div>
- <div class="legal"><img src="img/vst-compatible.svg" alt="VST Compatible"><span data-i="legal">VST — зарегистрированный товарный знак Steinberg Media Technologies GmbH. Лицензии сторонних компонентов лежат в папке установки TONAL.</span></div>
+ <div>© 2026 TONAL <span class="vtxt">0.16.0</span><div class="flinks"><a href="legal.html#privacy"><span data-i="t109">Конфиденциальность</span></a><a href="legal.html#terms"><span data-i="t110">Условия использования</span></a><a href="https://github.com/kxtorze/TONAL">GitHub</a></div></div>
+ <div class="legal"><img src="img/vst-compatible.svg" alt="VST Compatible"><span data-i="t111">VST: зарегистрированный товарный знак Steinberg Media Technologies GmbH. Лицензии сторонних компонентов лежат в папке установки TONAL.</span></div>
 </div></footer>
-
 <script>
-const EN={title:"TONAL — key, tempo and vocals",nav1:"Products",nav2:"Key + Tune",nav3:"Install",nav4:"FAQ",nav5:"Privacy",kick:"Free · no sign-up",h1:"Stop guessing notes <em>by ear.</em>",lead:"TONAL finds the key of your beat and tunes your vocal to it. Right inside FL Studio, Ableton and other DAWs with VST3 or CLAP.",dl:"Download free",how:"How it works",langs:"4 languages",
-pk:"Three tools",ph:"One installer, three tools",ps:"An app for your files and two plug-ins for your DAW. Install everything or just what you need.",
-p1:"Analyses a folder of tracks: key, Camelot and BPM in one table.",p1a:"Drop a folder and analysis starts right away",p1b:"Waveform with bar numbers and playback",p1c:"Rename files and write tags",
-p2:"Finds the key of a track or a file right in your project.",p2a:"Listens to the track, opens a file or lets you pick by hand",p2b:"Shows the detected key and its relative",p2c:"Sends it to Tune with one button",
-p3:"Pulls the voice to the notes of the chosen key.",p3a:"From gentle correction to the robot effect",p3b:"Pitch and Formant ±12, Mix",p3c:"Zero latency, record straight through it",
-fk:"Key + Tune",fh:"From beat to vocal in a minute",fs:"Key and Tune are linked by a group A–D. Key finds the key of the beat and sends it to Tune in the same group.",
-f1:"Key on the beat",f1s:"Insert TONAL Key on the beat track or the master.",f2:"Tune on the vocal",f2s:"Insert TONAL Tune on the vocal and pick the same group.",f3:"Listen",f3s:"Play the project for 15–20 seconds and Key finds the key.",f4:"Send",f4s:"Press “Send to TONAL Tune” and the vocal follows the notes of the beat.",
-ah:"Your whole beat folder in one table",as:"Analysis runs offline. Finished tracks can be played while the rest are still in the queue.",a1:"Mixing codes next to the key.",a2:"Fixes tempo detected at double or half.",a3t:"Names and tags",a3:"Adds key and BPM to the file name or tags.",a4t:"8 waveform palettes",a4:"Colours show lows, mids and highs.",
-th:"Speed sets the character",ts:"One Speed knob goes from natural correction to a hard effect. The default is 30 ms: even, with no robot sound.",t1:"Robot, instant correction",t2:"Tight, almost no vibrato",t3:"Even and natural",t4:"Gentle, only big mistakes",t5:"Tuning 432 / 440 / 442 Hz",t6:"Notes: scale, pentatonic or a single note",t7:"Double-click restores the default",
-soon:"In development",chh:"Loop slicing and rhythmic gate",chs:"The next TONAL product: it cuts a loop or a vocal into pieces and builds a new rhythm from them. It is a separate program and is not part of the free TONAL.",ch1t:"App and instrument",ch1a:"Up to 25 slices, each on its own key",ch1b:"A rhythm of four layers: gate, notes, formant, repeat",ch1c:"Six effects and WAV recording",ch2t:"Track effect",ch2a:"48 gate patterns in project tempo",ch2b:"Seven effects, drag to change the order",
-ik:"Install",ih:"Download, choose, done",is:"One installer. No administrator rights needed, everything goes into your user profile.",i1:"Download the installer",i1s:"The Download button always gets the latest version.",i2:"Choose components",i2s:"Standalone, VST3, CLAP in any combination.",i3:"Rescan plug-ins",i3s:"Key and Tune appear under the vendor TONAL.",i4:"Press F1",i4s:"Opens the guide in the app and in the plug-ins.",
-c1:"What",c2:"Where",c3:"App",req:"Requires Windows 10 or 11 (64-bit). For the plug-ins: a 64-bit DAW with VST3 or CLAP and the WebView2 Runtime (built into Windows 11). To uninstall: Windows Settings › Apps › TONAL.",d1:"Руководство на русском",dsz:"17 pages · 3 MB",dsz2:"17 pages · 3 MB",
-qk:"FAQ",qh:"Common questions",q1:"Is TONAL really free?",a1q:"Yes. The app and both plug-ins are free, with no sign-up and no trial period.",q2:"Which DAWs work?",a2q:"Any 64-bit Windows DAW with VST3 or CLAP: FL Studio, Ableton Live, Cubase, Studio One, Reaper, Bitwig Studio and more. Within one project, pick one format per instance.",q3:"The plug-ins are not in my DAW",a3q:"Rescan plug-ins. Check that the right format was ticked during setup and that the VST3 or CLAP folder is in the DAW’s plug-in paths. If the plug-in window is blank, install the Microsoft Edge WebView2 Runtime.",q4:"How do I update?",a4q:"Click the TONAL logo in the app or a plug-in and choose Check for updates. This site opens, and the Download button always gets the latest version. A new installer goes over the old one.",q5:"Does it need the internet?",a5q:"No. Analysis and audio processing run on your computer, and files are never uploaded. See the <a href=\"legal.html#privacy\">privacy policy</a>.",
-zh:"Try it on your next beat",zs:"Setup takes less than a minute.",notes:"What’s new",lp:"Privacy",lt:"Terms of use",legal:"VST is a registered trademark of Steinberg Media Technologies GmbH. Third-party licences are in the TONAL installation folder."};
-const RU={};document.querySelectorAll('[data-i]').forEach(e=>RU[e.dataset.i]=e.innerHTML);RU.title=document.title;
-const PALS={ru:["Неон","Спектр","Полярный","Призма","Лёд","Янтарь","Моно","DJ"],en:["Neon","Spectrum","Polar","Prism","Ice","Amber","Mono","DJ"]};
-let lang,pal=0,VER='0.15.0';
-function showVer(){document.querySelectorAll('.ver').forEach(e=>e.textContent=(lang==='en'?'Version ':'Версия ')+VER+' · Windows x64');document.querySelectorAll('.vtxt').forEach(e=>e.textContent=VER)}
-function setLang(l){lang=l;document.documentElement.lang=l;const D=l==='en'?EN:RU;
- document.querySelectorAll('[data-i]').forEach(e=>{const v=D[e.dataset.i];if(v!==undefined)e.innerHTML=v});document.title=D.title;
- document.querySelectorAll('img[data-src]').forEach(i=>{if(i.id==='palimg'&&pal)return;i.src='img/'+i.dataset.src+'-'+l+'.webp'});
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
- const p=document.getElementById('pals');p.innerHTML='';PALS[l].forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.className=k===pal?'on':'';b.onclick=()=>{pal=k;document.getElementById('palimg').src=k?'img/pal-'+k+'.webp':'img/app-'+lang+'.webp';[...p.children].forEach((c,j)=>c.className=j===k?'on':'')};p.appendChild(b)});
- showVer();try{localStorage.setItem('tonal-lang',l)}catch(e){}}
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-const q=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('tonal-lang')}catch(e){}
-setLang(q||saved||(/^ru|^uk|^be|^kk/i.test(navigator.language)?'ru':'en'));
-fetch('https://api.github.com/repos/kxtorze/TONAL/releases/latest').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.tag_name)return;VER=d.tag_name.replace(/^v/,'');
- const as=d.assets||[];const a=as.find(x=>/windows.*x64.*\.exe$/i.test(x.name))||as.find(x=>/\.exe$/i.test(x.name));
- if(a)document.querySelectorAll('a.dl').forEach(e=>e.href=a.browser_download_url);showVer()}).catch(()=>{});
+const EN = {"title": "TONAL: key, chords and vocals", "t1": "App", "t2": "Install", "t3": "FAQ", "t4": "Free · no sign-up", "t5": "Stop guessing notes <em>by ear.</em>", "t6": "TONAL hears the key of a song and the chords in it. Your vocal is pulled to the notes, and the harmony goes out as MIDI. In FL Studio, Ableton and other DAWs with VST3 or CLAP.", "t7": "Download free", "t8": "For Linux", "t9": "beta", "t10": "4 languages", "t11": "Four tools, free", "t12": "Four tools. All free.", "t13": "An app for your files and three plug-ins for your DAW. Install everything at once, or just what you need.", "t14": "Key, Camelot and BPM in one table", "t15": "Waveform with bars, and playback", "t16": "Write key and BPM into names or tags", "t17": "Key and BPM for a whole folder in one go", "t18": "Learn more", "t19": "The key after 15-20 seconds of playback", "t20": "Remembers the chords of the song", "t21": "Passes them to your other TONAL plug-ins", "t22": "Listens to your beat and knows its notes", "t23": "Learn more", "t24": "From gentle correction to the robot sound", "t25": "By scale, by the song's chords or by MIDI", "t26": "Shows which notes were sung off", "t27": "Pulls your vocal to the notes of the song", "t28": "Learn more", "t29": "A loop of 2, 4 or 8 bars", "t30": "Listen over the song, or play along", "t31": "Drag the MIDI onto your synth track", "t32": "Gets the chords out of a finished song", "t33": "Learn more", "t34": "TONAL Chop is a separate paid app for chopping vocals. In development.", "t35": "Learn more", "t36": "TONAL Tune", "t37": "This is how Tune sees a voice", "t38": "Move over the picture: left and right changes the note, higher is louder.", "t39": "One system", "t40": "The plug-ins know each other", "t41": "One plug-in heard the song, the others followed. Just pick the same group letter.", "t42": "Key on the beat, Tune on the vocal", "t43": "Both already use group A.", "t44": "Play the song", "t45": "Key finds the key in 15-20 seconds and learns the chords.", "t46": "Send it with one button", "t47": "Tune takes the key. Turn on Follow chords and the voice follows the harmony.", "t48": "The key and the chords of the song.", "t49": "The key of the song in one click.", "t50": "A sung phrase, ready to slice.", "t51": "The slices follow the chords of the song.", "t52": "From a song to your own loop", "t53": "Load a finished track: a neural network finds the bars and chords and builds a loop of 2, 4 or 8 bars. Where TONAL is unsure, it says so: check by ear.", "t54": "Learn more", "t55": "Your whole beat folder in one table", "t56": "Key, Camelot and BPM for every track. No internet needed. Finished ones are playable while the queue runs.", "t57": "Learn more", "t58": "Paid · in development", "t59": "From a voice to a new rhythm", "t60": "Slices a vocal or a loop, finds the syllables itself and builds a rhythm from four layers: gate, notes, formant, repeat. Hum or tap the rhythm; the notes follow the song's chords.", "t61": "Learn more", "t62": "Install", "t63": "Download, choose, done", "t64": "No administrator rights needed, everything goes into your user profile.", "t65": "Download the installer", "t66": "The Download button always gets the latest version.", "t67": "Choose components", "t68": "Standalone, VST3, CLAP in any combination.", "t69": "Rescan plug-ins", "t70": "Key, Tune and Chords appear under the vendor TONAL.", "t71": "Press F1", "t72": "Opens the guide in any TONAL window.", "t73": "What", "t74": "Where", "t75": "Apps", "t76": "Requires Windows 10 or 11 (64-bit). For the plug-ins: a 64-bit DAW with VST3 or CLAP and the WebView2 Runtime (built into Windows 11). To uninstall: Windows Settings › Apps › TONAL.", "t77": "beta", "t78": "Download and unpack the archive", "t79": "The For Linux button, a .tar.gz file.", "t80": "Run the installer", "t81": "In the folder of the archive: <code>./install.sh</code>. No root rights needed.", "t82": "Rescan plug-ins", "t83": "The apps are in the menu, the plug-ins in your DAW.", "t84": "What", "t85": "Where", "t86": "Apps", "t87": "Requires Ubuntu 22.04, Debian 12, Fedora 36 or newer (64-bit), WebKitGTK and GStreamer. If something is missing, the installer shows the command. To uninstall: <code>~/.local/share/TONAL/uninstall.sh</code>.", "t88": "20 pages · 4 MB", "t89": "20 pages · 4 MB", "t90": "Common questions", "t91": "Is TONAL really free?", "t92": "Yes. The app and the Key, Tune and Chords plug-ins are free, with no sign-up and no trial period. Only TONAL Chop will be paid, and it is a separate program.", "t93": "Which DAWs work?", "t94": "On Windows, any 64-bit DAW with VST3 or CLAP: FL Studio, Ableton Live, Cubase, Studio One, Reaper, Bitwig Studio and more. On Linux, a DAW with VST3 or CLAP support, such as Reaper or Bitwig Studio.", "t95": "How accurate is Chords?", "t96": "It usually gets plain major and minor chords right. When it is not sure, the chord says “Check by ear”, and you can change it with a click. Chords does not write out the melody or single instruments.", "t97": "Is there a Linux version?", "t98": "Yes, since version 0.16.0: the app and the Key, Tune and Chords plug-ins. It is a beta for now. If something does not work, tell us on the GitHub page of the project.", "t99": "The plug-ins are not in my DAW", "t100": "Rescan plug-ins. Check that the right format was ticked during setup and that the VST3 or CLAP folder is in the DAW’s plug-in paths. If the plug-in window is blank, install the Microsoft Edge WebView2 Runtime (Windows) or WebKitGTK (Linux).", "t101": "How do I update?", "t102": "Download the new installer and run it over the old version. Your settings and projects stay.", "t103": "Does it need the internet?", "t104": "No. Analysis and audio processing run on your computer, and files are never uploaded. See the <a href=\"legal.html#privacy\">privacy policy</a>.", "t105": "Try it on your next beat", "t106": "Download free", "t107": "For Linux", "t108": "beta", "t109": "Privacy", "t110": "Terms of use", "t111": "VST is a registered trademark of Steinberg Media Technologies GmbH. Third-party licences are in the TONAL installation folder."};
+const RU = { title: document.title };
+const all = (query) => document.querySelectorAll(query);
+for (const e of all('[data-i]')) RU[e.dataset.i] = e.innerHTML;
+const WAVES = { ru: ['TONAL', 'Моно', 'Янтарь', 'Спектр', 'Лёд', 'DJ'], en: ['TONAL', 'Mono', 'Amber', 'Spectrum', 'Ice', 'DJ'] };
+const keep = (name, value) => { try { localStorage.setItem(name, value); } catch { /* private window */ } };
+const kept = (name) => { try { return localStorage.getItem(name); } catch { return null; } };
+let wave = 0;
+let version = '0.16.0';
+const asked = new URLSearchParams(location.search);
+let light = (asked.get('theme') || kept('tonal-theme')) === 'light';
+let lang = asked.get('lang') || kept('tonal-lang') || (/^(ru|uk|be|kk)/i.test(navigator.language) ? 'ru' : 'en');
+if (lang !== 'en') lang = 'ru';
+
+function show() {
+  document.documentElement.lang = lang;
+  document.documentElement.classList.toggle('light', light);
+  const words = lang === 'en' ? EN : RU;
+  const skin = light ? 'ivory' : 'matrix';
+  document.title = words.title;
+  for (const e of all('[data-i]')) if (e.innerHTML !== words[e.dataset.i]) e.innerHTML = words[e.dataset.i];
+  for (const e of all('img[data-src]')) e.src = e.id === 'palimg' && wave ? `img/wave-${wave}-${skin}.webp` : `img/${e.dataset.src}-${skin}-${lang}.webp`;
+  for (const e of all('a[data-en]')) { e.dataset.ru ??= e.getAttribute('href'); e.href = lang === 'en' ? e.dataset.en : e.dataset.ru; }
+  for (const b of all('[data-l]')) b.classList.toggle('on', b.dataset.l === lang);
+  const theme = document.getElementById('theme');
+  theme.title = lang === 'en' ? (light ? 'Dark theme' : 'Light theme') : light ? 'Тёмная тема' : 'Светлая тема';
+  theme.setAttribute('aria-label', theme.title);
+  document.getElementById('pals')?.replaceChildren(...WAVES[lang].map((name, i) => {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.className = i === wave ? 'on' : '';
+    b.onclick = () => { wave = i; show(); };
+    return b;
+  }));
+  for (const e of all('.ver')) e.textContent = `${lang === 'en' ? 'Version' : 'Версия'} ${version} · Windows`;
+  for (const e of all('.vtxt')) e.textContent = version;
+}
+for (const b of all('[data-l]')) b.onclick = () => { lang = b.dataset.l; keep('tonal-lang', lang); show(); };
+document.getElementById('theme').onclick = () => { light = !light; keep('tonal-theme', light ? 'light' : 'dark'); show(); };
+show();
+// The button always gives the latest release.
+fetch('https://api.github.com/repos/kxtorze/TONAL/releases/latest').then((reply) => (reply.ok ? reply.json() : null)).then((release) => {
+  if (!release?.tag_name) return;
+  version = release.tag_name.replace(/^v/, '');
+  const files = release.assets || [];
+  const file = files.find((x) => /windows.*x64.*\.exe$/i.test(x.name)) || files.find((x) => /\.exe$/i.test(x.name));
+  if (file) for (const e of all('a.dl')) e.href = file.browser_download_url;
+  const linux = files.find((x) => /linux.*x64.*\.tar\.gz$/i.test(x.name));
+  if (linux) for (const e of all('a.lin')) e.href = linux.browser_download_url;
+  show();
+}).catch(() => {});
 </script>
+<script src="live.js"></script>
 </body>
 </html>

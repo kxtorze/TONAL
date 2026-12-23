@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TONAL Chop: Режет голос на слоги и собирает ритм</title>
+<meta name="description" content="Порезать голос в новый ритм вручную долго. TONAL Chop сам находит слоги и собирает ритм из четырёх слоёв. Это отдельная платная программа, она ещё в разработке.">
+<meta property="og:title" content="TONAL Chop: Cuts a voice into syllables and builds a rhythm">
+<meta property="og:description" content="Chopping a voice into a new rhythm by hand takes a while. TONAL Chop finds the syllables itself and builds a rhythm from four layers. It is a separate paid app, still in development.">
+<meta property="og:image" content="https://kxtorze.github.io/TONAL/img/chop-matrix-en.webp">
+<meta name="theme-color" content="#2a2a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 37 20 20 37 3 20Z' fill='%23fbf7ec' stroke='%23d03a27' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M14 18v4m6-10v16m6-12v8' stroke='%231f1e1a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('tonal-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="index.html"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linejoin="round"/><path d="M14 18v4m6-10v16m6-12v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>TONAL</a>
+ <div class="links"><a href="app.html"><span data-i="t2">Приложение</span></a><a href="key.html">Key</a><a href="tune.html">Tune</a><a href="chords.html">Chords</a><a href="chop.html" class="on">Chop</a><a href="index.html#install"><span data-i="t3">Установка</span></a><a href="index.html#faq"><span data-i="t4">Вопросы</span></a></div>
+ <button class="theme" id="theme" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></button>
+ <div class="lang"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+ <a class="gh" href="https://github.com/kxtorze/TONAL" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</div></nav>
+
+<header class="hero one chop"><canvas class="field" aria-hidden="true"></canvas><div class="wrap">
+ <div><div class="name">TONAL <span>Chop</span></div><span data-i="t5" class="soon">Платный · в разработке</span>
+  <h1 data-i="t6">Из голоса в новый ритм</h1><p data-i="t7" class="lead">Порезать голос в новый ритм вручную долго. TONAL Chop сам находит слоги и собирает ритм из четырёх слоёв. Это отдельная платная программа, она ещё в разработке.</p>
+  <div class="cta"><a class="btn primary" href="index.html#products"><span data-i="t1">Бесплатные инструменты</span></a></div><div class="meta"><span class="chip">Windows 10 / 11</span><span class="chip">Linux</span><span class="chip">Standalone</span><span class="chip">VST3</span><span class="chip">CLAP</span></div></div>
+ <div class="frame"><span class="win"><img data-src="chop" alt="TONAL Chop"><i hidden><canvas aria-hidden="true"></canvas></i></span></div>
+</div></header>
+
+<section class="features"><div class="wrap"><div class="feature"><div><h2 data-i="t8">Режет по слогам</h2><p data-i="t9" class="sub">Chop сам находит слоги в голосе и режет на кусочки. До 25 срезов, каждый на своей клавише.</p></div><div class="frame"><img data-src="chop-1" alt="TONAL Chop"></div></div><div class="feature"><div><h2 data-i="t10">Четыре слоя ритма</h2><p data-i="t11" class="sub">Гейт, ноты, форманта и повтор. Складываете слои, и из одной фразы получается новый ритм.</p></div><div class="frame"><img data-src="chop-2" alt="TONAL Chop"></div></div><div class="feature"><div><h2 data-i="t12">Напойте или настучите</h2><p data-i="t13" class="sub">Ритм не нужно рисовать мышкой: напойте его или настучите. Ноты идут за аккордами песни.</p></div><div class="frame"><span class="win"><img data-src="chop-3" alt="TONAL Chop"><i hidden><canvas aria-hidden="true"></canvas></i></span></div></div><div class="feature"><div><h2 data-i="t14">Chop FX: гейт на дорожку</h2><p data-i="t15" class="sub">Отдельный эффект: 48 рисунков гейта в темпе проекта для любой дорожки.</p></div><div class="frame"><img data-src="chop-4" alt="TONAL Chop"></div></div><div class="feature"><div><h2 data-i="t16">Семь блоков эффектов</h2><p data-i="t17" class="sub">Порядок блоков меняется перетаскиванием. Соберите свою цепочку.</p></div><div class="frame"><img data-src="chop-5" alt="TONAL Chop"></div></div></div></section>
+
+<section><div class="wrap"><div class="head"><h2 data-i="t26">Другие инструменты TONAL</h2></div><div class="four small4"><a class="card small" href="app.html"><h3>TONAL</h3><p data-i="t18">Тональность и BPM всей папки за один заход</p><span class="more"><span data-i="t19">Подробнее</span> <i>→</i></span></a><a class="card small" href="key.html"><h3>TONAL <span>Key</span></h3><p data-i="t20">Слушает бит и знает, в каких он нотах</p><span class="more"><span data-i="t21">Подробнее</span> <i>→</i></span></a><a class="card small" href="tune.html"><h3>TONAL <span>Tune</span></h3><p data-i="t22">Подтягивает голос к нотам песни</p><span class="more"><span data-i="t23">Подробнее</span> <i>→</i></span></a><a class="card small" href="chords.html"><h3>TONAL <span>Chords</span></h3><p data-i="t24">Достаёт аккорды из готовой песни</p><span class="more"><span data-i="t25">Подробнее</span> <i>→</i></span></a></div></div></section>
+
+<footer><div class="wrap">
+ <div>© 2026 TONAL <span class="vtxt">0.16.0</span><div class="flinks"><a href="legal.html#privacy"><span data-i="t27">Конфиденциальность</span></a><a href="legal.html#terms"><span data-i="t28">Условия использования</span></a><a href="https://github.com/kxtorze/TONAL">GitHub</a></div></div>
+ <div class="legal"><img src="img/vst-compatible.svg" alt="VST Compatible"><span data-i="t29">VST: зарегистрированный товарный знак Steinberg Media Technologies GmbH. Лицензии сторонних компонентов лежат в папке установки TONAL.</span></div>
+</div></footer>
+<script>
+const EN = {"title": "TONAL Chop: Cuts a voice into syllables and builds a rhythm", "t1": "The free tools", "t2": "App", "t3": "Install", "t4": "FAQ", "t5": "Paid · in development", "t6": "From a voice to a new rhythm", "t7": "Chopping a voice into a new rhythm by hand takes a while. TONAL Chop finds the syllables itself and builds a rhythm from four layers. It is a separate paid app, still in development.", "t8": "Cuts by syllable", "t9": "Chop finds the syllables in a voice and slices it for you. Up to 25 slices, each on its own key.", "t10": "Four layers of rhythm", "t11": "Gate, notes, formant and repeat. Stack the layers and one phrase becomes a new rhythm.", "t12": "Hum it or tap it", "t13": "No need to draw the rhythm with a mouse: hum it or tap it. The notes follow the chords of the song.", "t14": "Chop FX: a gate for any track", "t15": "A separate effect: 48 gate patterns in the tempo of your project, for any track.", "t16": "Seven effect blocks", "t17": "Drag the blocks to change their order. Build your own chain.", "t18": "Key and BPM for a whole folder in one go", "t19": "Learn more", "t20": "Listens to your beat and knows its notes", "t21": "Learn more", "t22": "Pulls your vocal to the notes of the song", "t23": "Learn more", "t24": "Gets the chords out of a finished song", "t25": "Learn more", "t26": "More TONAL tools", "t27": "Privacy", "t28": "Terms of use", "t29": "VST is a registered trademark of Steinberg Media Technologies GmbH. Third-party licences are in the TONAL installation folder."};
+const RU = { title: document.title };
+const all = (query) => document.querySelectorAll(query);
+for (const e of all('[data-i]')) RU[e.dataset.i] = e.innerHTML;
+const WAVES = { ru: ['TONAL', 'Моно', 'Янтарь', 'Спектр', 'Лёд', 'DJ'], en: ['TONAL', 'Mono', 'Amber', 'Spectrum', 'Ice', 'DJ'] };
+const keep = (name, value) => { try { localStorage.setItem(name, value); } catch { /* private window */ } };
+const kept = (name) => { try { return localStorage.getItem(name); } catch { return null; } };
+let wave = 0;
+let version = '0.16.0';
+const asked = new URLSearchParams(location.search);
+let light = (asked.get('theme') || kept('tonal-theme')) === 'light';
+let lang = asked.get('lang') || kept('tonal-lang') || (/^(ru|uk|be|kk)/i.test(navigator.language) ? 'ru' : 'en');
+if (lang !== 'en') lang = 'ru';
+
+function show() {
+  document.documentElement.lang = lang;
+  document.documentElement.classList.toggle('light', light);
+  const words = lang === 'en' ? EN : RU;
+  const skin = light ? 'ivory' : 'matrix';
+  document.title = words.title;
+  for (const e of all('[data-i]')) if (e.innerHTML !== words[e.dataset.i]) e.innerHTML = words[e.dataset.i];
+  for (const e of all('img[data-src]')) e.src = e.id === 'palimg' && wave ? `img/wave-${wave}-${skin}.webp` : `img/${e.dataset.src}-${skin}-${lang}.webp`;
+  for (const e of all('a[data-en]')) { e.dataset.ru ??= e.getAttribute('href'); e.href = lang === 'en' ? e.dataset.en : e.dataset.ru; }
+  for (const b of all('[data-l]')) b.classList.toggle('on', b.dataset.l === lang);
+  const theme = document.getElementById('theme');
+  theme.title = lang === 'en' ? (light ? 'Dark theme' : 'Light theme') : light ? 'Тёмная тема' : 'Светлая тема';
+  theme.setAttribute('aria-label', theme.title);
+  document.getElementById('pals')?.replaceChildren(...WAVES[lang].map((name, i) => {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.className = i === wave ? 'on' : '';
+    b.onclick = () => { wave = i; show(); };
+    return b;
+  }));
+  for (const e of all('.ver')) e.textContent = `${lang === 'en' ? 'Version' : 'Версия'} ${version} · Windows`;
+  for (const e of all('.vtxt')) e.textContent = version;
+}
+for (const b of all('[data-l]')) b.onclick = () => { lang = b.dataset.l; keep('tonal-lang', lang); show(); };
+document.getElementById('theme').onclick = () => { light = !light; keep('tonal-theme', light ? 'light' : 'dark'); show(); };
+show();
+// The button always gives the latest release.
+fetch('https://api.github.com/repos/kxtorze/TONAL/releases/latest').then((reply) => (reply.ok ? reply.json() : null)).then((release) => {
+  if (!release?.tag_name) return;
+  version = release.tag_name.replace(/^v/, '');
+  const files = release.assets || [];
+  const file = files.find((x) => /windows.*x64.*\.exe$/i.test(x.name)) || files.find((x) => /\.exe$/i.test(x.name));
+  if (file) for (const e of all('a.dl')) e.href = file.browser_download_url;
+  const linux = files.find((x) => /linux.*x64.*\.tar\.gz$/i.test(x.name));
+  if (linux) for (const e of all('a.lin')) e.href = linux.browser_download_url;
+  show();
+}).catch(() => {});
+</script>
+<script src="live.js"></script>
+</body>
+</html>
