@@ -1,0 +1,72 @@
+{
+ "App": {
+  "version": "0.19.0",
+  "news": {
+   "en": "English from the start, the language can be chosen in the installer.",
+   "ru": "По умолчанию английский, язык можно выбрать в установщике."
+  },
+  "windows": "https://github.com/kxtorze/TONAL/releases/download/v0.19.0/TONAL_0.19.0_windows_x64.exe",
+  "sha256": "3936d596e675577b1041f063cebbc0e4898dea4838a48366f37c79fec7d5a43d"
+ },
+ "DJ": {
+  "version": "0.6.0",
+  "news": {
+   "en": "Updates with one click, English from the start.",
+   "ru": "Обновление одной кнопкой, по умолчанию английский."
+  }
+ },
+ "Key": {
+  "version": "0.19.0",
+  "news": {
+   "en": "Tutorial, hints below the window, undo with history. English from the start.",
+   "ru": "Обучение, подсказки под окном, отмена с историей. По умолчанию английский."
+  },
+  "windows": "https://github.com/kxtorze/TONAL/releases/download/v0.19.0/TONAL_Key_0.19.0_windows_x64.exe",
+  "sha256": "9575baefa3c8699f21b7a82dee1cb9f46ffe8b9408bdc6f5542fcedbce6dc15d"
+ },
+ "Tune": {
+  "version": "0.19.0",
+  "news": {
+   "en": "Tutorial, hints below the window, undo with history. English from the start.",
+   "ru": "Обучение, подсказки под окном, отмена с историей. По умолчанию английский."
+  },
+  "windows": "https://github.com/kxtorze/TONAL/releases/download/v0.19.0/TONAL_Tune_0.19.0_windows_x64.exe",
+  "sha256": "abc2b03e026d02a690927fa6ab77e92a951e7a76fed8409d947d5b862e7d0832"
+ },
+ "Chords": {
+  "version": "0.19.0",
+  "news": {
+   "en": "Tutorial, hints below the window, undo with history. English from the start.",
+   "ru": "Обучение, подсказки под окном, отмена с историей. По умолчанию английский."
+  },
+  "windows": "https://github.com/kxtorze/TONAL/releases/download/v0.19.0/TONAL_Chords_0.19.0_windows_x64.exe",
+  "sha256": "c35b91752d7f5ef073e21eea5e2cc806cd9cec5f57d187290aa0d692eb6da5cc"
+ },
+ "Drive": {
+  "version": "0.19.0",
+  "news": {
+   "en": "Tutorial, hints below the window, undo with history. English from the start.",
+   "ru": "Обучение, подсказки под окном, отмена с историей. По умолчанию английский."
+  },
+  "windows": "https://github.com/kxtorze/TONAL/releases/download/v0.19.0/TONAL_Drive_0.19.0_windows_x64.exe",
+  "sha256": "79246288abf1c68e543a1b805f4a708161b2ad118d94c24a0e41b0a1ac3ff5d0"
+ },
+ "Strip": {
+  "version": "0.19.0",
+  "news": {
+   "en": "Tutorial, hints below the window, undo with history. English from the start.",
+   "ru": "Обучение, подсказки под окном, отмена с историей. По умолчанию английский."
+  },
+  "windows": "https://github.com/kxtorze/TONAL/releases/download/v0.19.0/TONAL_Strip_0.19.0_windows_x64.exe",
+  "sha256": "2aa30accf346e7132fe1fcda46dd1c65f20226a4a861ec8f0a25d5ec2085d229"
+ },
+ "Master": {
+  "version": "0.19.0",
+  "news": {
+   "en": "New: the last equaliser of a mix, mono and stereo apart.",
+   "ru": "Новый плагин: эквалайзер для мастера, моно и стерео отдельно."
+  },
+  "windows": "https://github.com/kxtorze/TONAL/releases/download/v0.19.0/TONAL_Master_0.19.0_windows_x64.exe",
+  "sha256": "e559c7b03a370b2c13244d6f26cbbbef53aea6ed4b38624b94019bd6b3b56149"
+ }
+}
