@@ -1,58 +1,59 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TONAL Tune: Подтягивает голос к нотам песни</title>
-<meta name="description" content="Спели чуть мимо? Tune подтянет голос к нотам тональности или к аккордам песни. От мягкой подстройки до «робота», с нулевой задержкой, прямо при записи.">
+<title>TONAL Tune: Pulls your vocal to the notes of the song</title>
+<meta name="description" content="Sang a little off? Tune pulls the voice to the notes of the key or to the chords of the song. From gentle to robot, with zero latency, right while you record.">
 <meta property="og:title" content="TONAL Tune: Pulls your vocal to the notes of the song">
 <meta property="og:description" content="Sang a little off? Tune pulls the voice to the notes of the key or to the chords of the song. From gentle to robot, with zero latency, right while you record.">
 <meta property="og:image" content="https://kxtorze.github.io/TONAL/img/tune-matrix-en.webp">
 <meta name="theme-color" content="#2a2a2b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 37 20 20 37 3 20Z' fill='%23fbf7ec' stroke='%23d03a27' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M14 18v4m6-10v16m6-12v8' stroke='%231f1e1a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try{if(localStorage.getItem('tonal-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=5972c0af">
+<link rel="stylesheet" href="style.css?v=5215ca3a">
 </head>
 <body>
 <nav><div class="wrap">
  <a class="brand" href="index.html"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linejoin="round"/><path d="M14 18v4m6-10v16m6-12v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>TONAL</a>
- <div class="links"><a href="app.html"><span data-i="t5">Приложение</span></a><a href="key.html">Key</a><a href="tune.html" class="on">Tune</a><a href="chords.html">Chords</a><a href="chop.html">Chop</a><a href="index.html#install"><span data-i="t6">Установка</span></a><a href="index.html#faq"><span data-i="t7">Вопросы</span></a></div>
+ <div class="links"><a href="app.html"><span data-i="t5">App</span></a><a href="key.html">Key</a><a href="tune.html" class="on">Tune</a><a href="chords.html">Chords</a><a href="chop.html">Chop</a><a href="strip.html">Strip</a><a href="drive.html">Drive</a><a href="master.html">Master</a><a href="dj.html">DJ</a><a href="index.html#install"><span data-i="t6">Install</span></a><a href="index.html#faq"><span data-i="t7">FAQ</span></a></div>
  <button class="theme" id="theme" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></button>
  <div class="lang"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
  <a class="gh" href="https://github.com/kxtorze/TONAL" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
 </div></nav>
 
 <header class="hero one tune"><div class="wrap">
- <div><div class="name">TONAL <span>Tune</span></div><div data-i="t8" class="kicker">Бесплатно · без регистрации</div>
-  <h1 data-i="t9">Ваш голос попадает в ноты песни</h1><p data-i="t10" class="lead">Спели чуть мимо? Tune подтянет голос к нотам тональности или к аккордам песни. От мягкой подстройки до «робота», с нулевой задержкой, прямо при записи.</p>
-  <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t1">Скачать бесплатно</span><small class="ver">Версия 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t2">Для Linux</span><small><span data-i="t3">бета</span></small></span></a><a class="btn ghost" href="#voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span data-i="t11">Спеть в микрофон</span></a><a class="btn ghost" href="docs/TONAL-Manual-RU.pdf" data-en="docs/TONAL-Manual-EN.pdf"><span data-i="t4">Руководство (PDF)</span></a></div><div class="meta"><span class="chip">Windows 10 / 11</span><span class="chip">Linux</span><span class="chip">VST3</span><span class="chip">CLAP</span></div></div>
+ <div><div class="name">TONAL <span>Tune</span></div><div data-i="t8" class="kicker">Free · no sign-up</div>
+  <h1 data-i="t9">Your voice lands on the notes of the song</h1><p data-i="t10" class="lead">Sang a little off? Tune pulls the voice to the notes of the key or to the chords of the song. From gentle to robot, with zero latency, right while you record.</p>
+  <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t1">Download free</span><small class="ver">Version 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t2">For Linux</span><small><span data-i="t3">beta</span></small></span></a><a class="btn ghost" href="#voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span data-i="t11">Try your voice</span></a><a class="btn ghost" href="docs/TONAL-Manual-EN.pdf" data-ru="docs/TONAL-Manual-RU.pdf"><span data-i="t4">User guide (PDF)</span></a></div><div class="meta"><span class="chip">Windows 10 / 11</span><span class="chip">Linux</span><span class="chip">VST3</span><span class="chip">CLAP</span></div></div>
  <div class="frame"><span class="win"><img data-src="tune" alt="TONAL Tune" decoding="async"><i hidden class="tune"><canvas aria-hidden="true"></canvas></i></span></div>
 </div></header>
 
 <section id="voice"><div class="wrap">
- <div class="head"><div data-i="t12" class="kicker">Попробуйте сейчас</div><h2 data-i="t13">Спойте, и увидите свои ноты</h2><p data-i="t14" class="sub">Нажмите кнопку и спойте пару строк. Нота видна вживую, а потом сравните: как спето и как звучит с подтяжкой. Без микрофона просто ведите по картинке.</p></div>
+ <div class="head"><div data-i="t12" class="kicker">Try it now</div><h2 data-i="t13">Sing and see your notes</h2><p data-i="t14" class="sub">Press the button and sing a line or two. You see the note live, then compare: as sung and tuned. No microphone? Just move over the picture.</p></div>
  </div><canvas class="voice" aria-hidden="true"></canvas><div class="wrap"><div class="sing"></div></div></section>
 
-<section class="features"><div class="wrap"><div class="feature"><div><h2 data-i="t15">От мягкого до «робота»</h2><p data-i="t16" class="sub">Две ручки: сила и скорость. От почти незаметной подстройки до «робота». По умолчанию ровно и естественно.</p></div><div class="frame"><span class="win"><img data-src="tune-1" alt="TONAL Tune" decoding="async"><i hidden class="tune"><canvas aria-hidden="true"></canvas></i></span></div></div><div class="feature"><div><h2 data-i="t17">Идёт за аккордами песни</h2><p data-i="t18" class="sub">Голос подстраивается не только к гамме, но и к аккордам песни, которые услышал Key.</p></div><div class="frame"><span class="win"><img data-src="tune-2" alt="TONAL Tune" decoding="async"><i hidden class="tune"><canvas aria-hidden="true"></canvas></i></span></div></div><div class="feature"><div><h2 data-i="t19">Видно, где спето мимо</h2><p data-i="t20" class="sub">На записанном дубле Tune показывает ноты, спетые мимо. Сразу видно, что стоит перепеть.</p></div><div class="frame"><img data-src="tune-3" alt="TONAL Tune" decoding="async"></div></div><div class="feature"><div><h2 data-i="t21">Тонкие настройки голоса</h2><p data-i="t22" class="sub">Pitch и Formant ±12, Mix, режим MIDI, строй 432, 440 или 442 Гц. Подгоните звук под свой голос.</p></div><div class="frame"><img data-src="tune-4" alt="TONAL Tune" decoding="async"></div></div></div></section>
+<section class="features"><div class="wrap"><div class="feature"><div><h2 data-i="t15">From gentle to robot</h2><p data-i="t16" class="sub">Two knobs: amount and speed. From barely audible correction to the robot sound. The default is smooth and natural.</p></div><div class="frame"><span class="win"><img data-src="tune-1" alt="TONAL Tune" decoding="async"><i hidden class="tune"><canvas aria-hidden="true"></canvas></i></span></div></div><div class="feature"><div><h2 data-i="t17">Follows the song's chords</h2><p data-i="t18" class="sub">The voice follows not only a scale but the chords of the song that Key has heard.</p></div><div class="frame"><span class="win"><img data-src="tune-2" alt="TONAL Tune" decoding="async"><i hidden class="tune"><canvas aria-hidden="true"></canvas></i></span></div></div><div class="feature"><div><h2 data-i="t19">See what was sung off</h2><p data-i="t20" class="sub">On a recorded take, Tune shows the notes that were sung off. You see at once what is worth re-singing.</p></div><div class="frame"><img data-src="tune-3" alt="TONAL Tune" decoding="async"></div></div><div class="feature"><div><h2 data-i="t21">Fine voice controls</h2><p data-i="t22" class="sub">Pitch and Formant ±12, Mix, MIDI mode, tuning at 432, 440 or 442 Hz. Shape the sound to your voice.</p></div><div class="frame"><img data-src="tune-4" alt="TONAL Tune" decoding="async"></div></div></div></section>
 
 <section class="final"><div class="wrap"><div class="card">
- <h2 data-i="t25">Попробуйте на своём следующем бите</h2>
- <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t26">Скачать бесплатно</span><small class="ver">Версия 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t27">Для Linux</span><small><span data-i="t28">бета</span></small></span></a></div>
+ <h2 data-i="t25">Try it on your next beat</h2>
+ <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t26">Download free</span><small class="ver">Version 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t27">For Linux</span><small><span data-i="t28">beta</span></small></span></a></div>
 </div></div></section>
 
-<a class="next" href="chords.html"><div class="wrap"><div class="kicker"><span data-i="t23">Дальше</span></div><h2>TONAL <span>Chords</span> <i>→</i></h2><p data-i="t24" class="sub">Достаёт аккорды из готовой песни</p>
+<a class="next" href="chords.html"><div class="wrap"><div class="kicker"><span data-i="t23">Next</span></div><h2>TONAL <span>Chords</span> <i>→</i></h2><p data-i="t24" class="sub">Gets the chords out of a finished song</p>
  <div class="rise chords"><span class="win"><img data-src="chords" alt="TONAL Chords" decoding="async"><i hidden class="chords"><canvas aria-hidden="true"></canvas></i></span></div></div></a>
 
 <footer><div class="wrap">
- <div>© 2026 TONAL <span class="vtxt">0.16.0</span><div class="flinks"><a href="legal.html#privacy"><span data-i="t29">Конфиденциальность</span></a><a href="legal.html#terms"><span data-i="t30">Условия использования</span></a><a href="https://github.com/kxtorze/TONAL">GitHub</a></div></div>
- <div class="legal"><img src="img/vst-compatible.svg" alt="VST Compatible"><span data-i="t31">VST: зарегистрированный товарный знак Steinberg Media Technologies GmbH. Лицензии сторонних компонентов лежат в папке установки TONAL.</span></div>
+ <div>© 2026 TONAL <span class="vtxt">0.16.0</span><div class="flinks"><a href="legal.html#privacy"><span data-i="t29">Privacy</span></a><a href="legal.html#terms"><span data-i="t30">Terms of use</span></a><a href="https://github.com/kxtorze/TONAL">GitHub</a></div></div>
+ <div class="legal"><img src="img/vst-compatible.svg" alt="VST Compatible"><span data-i="t31">VST is a registered trademark of Steinberg Media Technologies GmbH. Third-party licences are in the TONAL installation folder.</span></div>
 </div></footer>
 <script>
-const EN = {"title": "TONAL Tune: Pulls your vocal to the notes of the song", "t1": "Download free", "t2": "For Linux", "t3": "beta", "t4": "User guide (PDF)", "t5": "App", "t6": "Install", "t7": "FAQ", "t8": "Free · no sign-up", "t9": "Your voice lands on the notes of the song", "t10": "Sang a little off? Tune pulls the voice to the notes of the key or to the chords of the song. From gentle to robot, with zero latency, right while you record.", "t11": "Try your voice", "t12": "Try it now", "t13": "Sing and see your notes", "t14": "Press the button and sing a line or two. You see the note live, then compare: as sung and tuned. No microphone? Just move over the picture.", "t15": "From gentle to robot", "t16": "Two knobs: amount and speed. From barely audible correction to the robot sound. The default is smooth and natural.", "t17": "Follows the song's chords", "t18": "The voice follows not only a scale but the chords of the song that Key has heard.", "t19": "See what was sung off", "t20": "On a recorded take, Tune shows the notes that were sung off. You see at once what is worth re-singing.", "t21": "Fine voice controls", "t22": "Pitch and Formant ±12, Mix, MIDI mode, tuning at 432, 440 or 442 Hz. Shape the sound to your voice.", "t23": "Next", "t24": "Gets the chords out of a finished song", "t25": "Try it on your next beat", "t26": "Download free", "t27": "For Linux", "t28": "beta", "t29": "Privacy", "t30": "Terms of use", "t31": "VST is a registered trademark of Steinberg Media Technologies GmbH. Third-party licences are in the TONAL installation folder."};
-const RU = { title: document.title };
+const RU = {"title": "TONAL Tune: Подтягивает голос к нотам песни", "t1": "Скачать бесплатно", "t2": "Для Linux", "t3": "бета", "t4": "Руководство (PDF)", "t5": "Приложение", "t6": "Установка", "t7": "Вопросы", "t8": "Бесплатно · без регистрации", "t9": "Ваш голос попадает в ноты песни", "t10": "Спели чуть мимо? Tune подтянет голос к нотам тональности или к аккордам песни. От мягкой подстройки до «робота», с нулевой задержкой, прямо при записи.", "t11": "Спеть в микрофон", "t12": "Попробуйте сейчас", "t13": "Спойте, и увидите свои ноты", "t14": "Нажмите кнопку и спойте пару строк. Нота видна вживую, а потом сравните: как спето и как звучит с подтяжкой. Без микрофона просто ведите по картинке.", "t15": "От мягкого до «робота»", "t16": "Две ручки: сила и скорость. От почти незаметной подстройки до «робота». По умолчанию ровно и естественно.", "t17": "Идёт за аккордами песни", "t18": "Голос подстраивается не только к гамме, но и к аккордам песни, которые услышал Key.", "t19": "Видно, где спето мимо", "t20": "На записанном дубле Tune показывает ноты, спетые мимо. Сразу видно, что стоит перепеть.", "t21": "Тонкие настройки голоса", "t22": "Pitch и Formant ±12, Mix, режим MIDI, строй 432, 440 или 442 Гц. Подгоните звук под свой голос.", "t23": "Дальше", "t24": "Достаёт аккорды из готовой песни", "t25": "Попробуйте на своём следующем бите", "t26": "Скачать бесплатно", "t27": "Для Linux", "t28": "бета", "t29": "Конфиденциальность", "t30": "Условия использования", "t31": "VST: зарегистрированный товарный знак Steinberg Media Technologies GmbH. Лицензии сторонних компонентов лежат в папке установки TONAL."};
+const EN = { title: document.title };
 const all = (query) => document.querySelectorAll(query);
-for (const e of all('[data-i]')) RU[e.dataset.i] = e.innerHTML;
-const WAVES = { ru: ['TONAL', 'Моно', 'Янтарь', 'Спектр', 'Лёд', 'DJ'], en: ['TONAL', 'Mono', 'Amber', 'Spectrum', 'Ice', 'DJ'] };
+for (const e of all('[data-i]')) EN[e.dataset.i] = e.innerHTML;
+// Number of the picture, names in Russian and English. The first set is on every picture anyway; the second one is named after the skin.
+const WAVES = [[0, 'DJ', 'DJ'], [3], [4, 'Неон', 'Neon'], [1, 'Моно', 'Mono'], [2, 'Янтарь', 'Amber']];
 const keep = (name, value) => { try { localStorage.setItem(name, value); } catch { /* private window */ } };
 const kept = (name) => { try { return localStorage.getItem(name); } catch { return null; } };
 let wave = 0;
@@ -70,14 +71,14 @@ function show() {
   document.title = words.title;
   for (const e of all('[data-i]')) if (e.innerHTML !== words[e.dataset.i]) e.innerHTML = words[e.dataset.i];
   for (const e of all('img[data-src]')) e.src = e.id === 'palimg' && wave ? `img/wave-${wave}-${skin}.webp` : `img/${e.dataset.src}-${skin}-${lang}.webp`;
-  for (const e of all('a[data-en]')) { e.dataset.ru ??= e.getAttribute('href'); e.href = lang === 'en' ? e.dataset.en : e.dataset.ru; }
+  for (const e of all('a[data-ru]')) { e.dataset.en ??= e.getAttribute('href'); e.href = lang === 'en' ? e.dataset.en : e.dataset.ru; }
   for (const b of all('[data-l]')) b.classList.toggle('on', b.dataset.l === lang);
   const theme = document.getElementById('theme');
   theme.title = lang === 'en' ? (light ? 'Dark theme' : 'Light theme') : light ? 'Тёмная тема' : 'Светлая тема';
   theme.setAttribute('aria-label', theme.title);
-  document.getElementById('pals')?.replaceChildren(...WAVES[lang].map((name, i) => {
+  document.getElementById('pals')?.replaceChildren(...WAVES.map(([i, ru = light ? 'Ivory' : 'Matrix', en = ru]) => {
     const b = document.createElement('button');
-    b.textContent = name;
+    b.textContent = lang === 'en' ? en : ru;
     b.className = i === wave ? 'on' : '';
     b.onclick = () => { wave = i; show(); };
     return b;
