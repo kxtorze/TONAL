@@ -38,7 +38,7 @@ Every tool has two skins: light Ivory and dark Matrix. English, Russian, German 
 
 **Windows 10 / 11**
 
-1. Download `TONAL_<version>_windows_x64.exe` from the [latest release](https://github.com/kxtorze/TONAL/releases/latest) and choose the apps, VST3, CLAP or any combination. The files with a name in them, such as `TONAL_Key_…`, install only that plug-in.
+1. Download `TONAL_<version>_windows_x64.exe` from the [latest release](https://github.com/kxtorze/TONAL/releases/latest) and press Install. The apps, plug-ins and formats can also be chosen one by one. The files with a name in them, such as `TONAL_Key_…`, install only that plug-in.
 2. The plug-ins need a 64-bit DAW with VST3 or CLAP and Microsoft Edge WebView2 Runtime. Rescan the plug-ins in the DAW if they do not appear.
 
 **Mac, beta**
@@ -68,7 +68,7 @@ Press **F1** in any tool for the guide.
 - **TONAL Chords**: загрузите готовую песню и получите её аккорды лупом на 2, 4 или 8 тактов в MIDI. Работает и как отдельное приложение.
 - **TONAL Master**: последний эквалайзер на миксе. Любую частоту можно слышать отдельно, моно и стерео правятся порознь, рядом эталонный трек.
 
-**Windows 10 / 11:** [скачайте установщик](https://github.com/kxtorze/TONAL/releases/latest) `TONAL_<версия>_windows_x64.exe` и выберите приложения и форматы плагинов. Файлы с именем плагина ставят только его.
+**Windows 10 / 11:** [скачайте установщик](https://github.com/kxtorze/TONAL/releases/latest) `TONAL_<версия>_windows_x64.exe` и нажмите «Установить». Приложения, плагины и форматы можно выбрать и по одному. Файлы с именем плагина ставят только его.
 
 **Mac, бета:** [скачайте установщик](https://github.com/kxtorze/TONAL/releases/latest) `TONAL_<версия>_macos.pkg`, один для процессоров Apple и Intel, macOS Catalina 10.15 или новее. У TONAL пока нет подписи Apple, поэтому файл нужно один раз разрешить: «Системные настройки», «Конфиденциальность и безопасность», «Всё равно открыть». До macOS 15: правая кнопка на файле, «Открыть». Проверено на macOS 15, на более старых системах ещё не пробовали.
 
