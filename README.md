@@ -1,7 +1,7 @@
 <a href="https://kxtorze.github.io/TONAL/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/tonal-dark.webp"><img src="images/tonal-light.webp" alt="TONAL: key, chords and vocals"></picture></a>
 
-<p align="center"><a href="https://github.com/kxtorze/TONAL/releases/latest"><img src="images/windows.svg" height="52" alt="Download TONAL for Windows"></a> &nbsp; <a href="https://github.com/kxtorze/TONAL/releases/latest"><img src="images/linux.svg" height="52" alt="TONAL for Linux, beta"></a></p>
-<p align="center">Windows 10 / 11 · Linux · Standalone · VST® 3 · CLAP<br><a href="https://kxtorze.github.io/TONAL/">Website</a> &nbsp; · &nbsp; <a href="https://github.com/kxtorze/TONAL/releases/latest">Release notes</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#ru">На русском</a></p>
+<p align="center"><a href="https://github.com/kxtorze/TONAL/releases/latest"><img src="images/windows.svg" height="52" alt="Download TONAL for Windows"></a> &nbsp; <a href="https://kxtorze.github.io/TONAL/index.html#mac"><img src="images/mac.svg" height="52" alt="TONAL for Mac, beta"></a> &nbsp; <a href="https://github.com/kxtorze/TONAL/releases/latest"><img src="images/linux.svg" height="52" alt="TONAL for Linux, beta"></a></p>
+<p align="center">Windows 10 / 11 · macOS · Linux · Standalone · VST® 3 · Audio Unit · CLAP<br><a href="https://kxtorze.github.io/TONAL/">Website</a> &nbsp; · &nbsp; <a href="https://github.com/kxtorze/TONAL/releases/latest">Release notes</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#ru">На русском</a></p>
 
 Seven free tools: an app that finds the key and BPM of your files, and six plug-ins for the vocal and the mix. The plug-ins pass the key and the chords of the song to each other. No sign-up, everything runs on your computer.
 
@@ -41,6 +41,12 @@ Every tool has two skins: light Ivory and dark Matrix. English, Russian, German 
 1. Download `TONAL_<version>_windows_x64.exe` from the [latest release](https://github.com/kxtorze/TONAL/releases/latest) and choose the apps, VST3, CLAP or any combination. The files with a name in them, such as `TONAL_Key_…`, install only that plug-in.
 2. The plug-ins need a 64-bit DAW with VST3 or CLAP and Microsoft Edge WebView2 Runtime. Rescan the plug-ins in the DAW if they do not appear.
 
+**Mac, beta**
+
+1. Download `TONAL_<version>_macos.pkg` from the [latest release](https://github.com/kxtorze/TONAL/releases/latest). One file for Apple processors and Intel, macOS Catalina 10.15 or newer.
+2. TONAL has no Apple signature yet, so allow the file once: System Settings, Privacy & Security, Open Anyway. Before macOS 15: right-click the file, then Open.
+3. The plug-ins come as Audio Unit (Logic, GarageBand), VST3 and CLAP. Checked on macOS 15, not tried on older systems yet.
+
 **Linux, beta**
 
 1. Download `TONAL_<version>_linux_x64.tar.gz` from the [latest release](https://github.com/kxtorze/TONAL/releases/latest) and unpack it.
@@ -64,6 +70,8 @@ Press **F1** in any tool for the guide.
 
 **Windows 10 / 11:** [скачайте установщик](https://github.com/kxtorze/TONAL/releases/latest) `TONAL_<версия>_windows_x64.exe` и выберите приложения и форматы плагинов. Файлы с именем плагина ставят только его.
 
+**Mac, бета:** [скачайте установщик](https://github.com/kxtorze/TONAL/releases/latest) `TONAL_<версия>_macos.pkg`, один для процессоров Apple и Intel, macOS Catalina 10.15 или новее. У TONAL пока нет подписи Apple, поэтому файл нужно один раз разрешить: «Системные настройки», «Конфиденциальность и безопасность», «Всё равно открыть». До macOS 15: правая кнопка на файле, «Открыть». Проверено на macOS 15, на более старых системах ещё не пробовали.
+
 **Linux, бета:** [скачайте архив](https://github.com/kxtorze/TONAL/releases/latest), распакуйте и выполните `./install.sh`. Нужны Ubuntu 22.04, Debian 12, Fedora 36 или новее.
 
 **F1** открывает руководство.
@@ -72,4 +80,4 @@ Press **F1** in any tool for the guide.
 
 <img src="vst-compatible.svg" width="88" alt="VST Compatible">
 
-TONAL is distributed as a closed-source application. Third-party notices and applicable library sources are included in the installed Licenses folder. VST is a registered trademark of Steinberg Media Technologies GmbH.
+TONAL is distributed as a closed-source application. Third-party notices and applicable library sources are included in the installed Licenses folder. VST is a registered trademark of Steinberg Media Technologies GmbH. Mac, macOS, Logic and GarageBand are trademarks of Apple Inc.
