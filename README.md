@@ -3,7 +3,7 @@
 <p align="center"><a href="https://github.com/kxtorze/TONAL/releases/latest"><img src="images/windows.svg" height="52" alt="Download TONAL for Windows"></a> &nbsp; <a href="https://github.com/kxtorze/TONAL/releases/latest"><img src="images/linux.svg" height="52" alt="TONAL for Linux, beta"></a></p>
 <p align="center">Windows 10 / 11 · Linux · Standalone · VST® 3 · CLAP<br><a href="https://kxtorze.github.io/TONAL/">Website</a> &nbsp; · &nbsp; <a href="https://github.com/kxtorze/TONAL/releases/latest">Release notes</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#ru">На русском</a></p>
 
-Four free tools that hear the key and the chords of a song and pass them to each other. No sign-up, everything runs on your computer.
+Seven free tools: an app that finds the key and BPM of your files, and six plug-ins for the vocal and the mix. The plug-ins pass the key and the chords of the song to each other. No sign-up, everything runs on your computer.
 
 ## TONAL
 
@@ -16,6 +16,8 @@ Drop in a folder of tracks to see keys, Camelot codes and BPM in one table. Chec
 <table>
 <tr><td width="50%" valign="top"><h3>TONAL Key</h3>Put it on the beat and play the project. In 15-20 seconds it names the key, remembers the chords and sends both to the other plug-ins.<br><br><picture><source media="(prefers-color-scheme: dark)" srcset="images/key-dark.webp"><img src="images/key-light.webp" alt="TONAL Key"></picture></td>
 <td width="50%" valign="top"><h3>TONAL Tune</h3>Put it on the vocal. The voice is pulled to the notes of the key or to the chords of the song, from gentle to robot, while you record.<br><br><picture><source media="(prefers-color-scheme: dark)" srcset="images/tune-dark.webp"><img src="images/tune-light.webp" alt="TONAL Tune"></picture></td></tr>
+<tr><td width="50%" valign="top"><h3>TONAL Strip</h3>The whole vocal chain in one window: preamp, tuning, de-esser, equaliser, compressor, limiter and level. Drag the blocks into the order you want.<br><br><picture><source media="(prefers-color-scheme: dark)" srcset="images/strip-dark.webp"><img src="images/strip-light.webp" alt="TONAL Strip"></picture></td>
+<td width="50%" valign="top"><h3>TONAL Drive</h3>Distortion that knows the notes of your song: the overtones it adds fit the chord.<br><br><picture><source media="(prefers-color-scheme: dark)" srcset="images/drive-dark.webp"><img src="images/drive-light.webp" alt="TONAL Drive"></picture></td></tr>
 </table>
 
 ### TONAL Chords
@@ -24,13 +26,19 @@ Load a finished song. It finds the bars and the chords, makes a loop of 2, 4 or 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/chords-dark.webp"><img src="images/chords-light.webp" alt="TONAL Chords"></picture>
 
-Every tool has two skins: light Ivory and dark Matrix.
+### TONAL Master
+
+The last equaliser on the mix. Hear any frequency on its own, edit mono and stereo apart and compare with a reference track.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/master-dark.webp"><img src="images/master-light.webp" alt="TONAL Master"></picture>
+
+Every tool has two skins: light Ivory and dark Matrix. English, Russian, German and Chinese.
 
 ## Installation
 
 **Windows 10 / 11**
 
-1. Download `TONAL_<version>_windows_x64.exe` from the [latest release](https://github.com/kxtorze/TONAL/releases/latest) and choose the apps, VST3, CLAP or any combination.
+1. Download `TONAL_<version>_windows_x64.exe` from the [latest release](https://github.com/kxtorze/TONAL/releases/latest) and choose the apps, VST3, CLAP or any combination. The files with a name in them, such as `TONAL_Key_…`, install only that plug-in.
 2. The plug-ins need a 64-bit DAW with VST3 or CLAP and Microsoft Edge WebView2 Runtime. Rescan the plug-ins in the DAW if they do not appear.
 
 **Linux, beta**
@@ -44,14 +52,17 @@ Press **F1** in any tool for the guide.
 <a id="ru"></a>
 ## На русском
 
-Четыре бесплатных инструмента, которые слышат тональность и аккорды песни и передают их друг другу. Без регистрации, всё работает на вашем компьютере. [Сайт на русском](https://kxtorze.github.io/TONAL/?lang=ru)
+Семь бесплатных инструментов: приложение, которое находит тональность и BPM ваших файлов, и шесть плагинов для голоса и микса. Плагины передают друг другу тональность и аккорды песни. Без регистрации, всё работает на вашем компьютере. [Сайт на русском](https://kxtorze.github.io/TONAL/?lang=ru)
 
 - **TONAL**: тональность, Camelot и BPM всей папки в одной таблице, прослушивание, запись в имена файлов и теги.
 - **TONAL Key**: поставьте на бит и включите проект. За 15-20 секунд назовёт тональность, запомнит аккорды и отправит их в остальные плагины.
 - **TONAL Tune**: поставьте на вокал. Голос подтягивается к нотам тональности или к аккордам песни прямо во время записи.
+- **TONAL Strip**: вся цепочка на голос в одном окне: преамп, питч, деэссер, эквалайзер, компрессор, лимитер и уровень. Блоки можно менять местами.
+- **TONAL Drive**: перегруз, который знает ноты песни. Его обертоны ложатся в аккорд.
 - **TONAL Chords**: загрузите готовую песню и получите её аккорды лупом на 2, 4 или 8 тактов в MIDI. Работает и как отдельное приложение.
+- **TONAL Master**: последний эквалайзер на миксе. Любую частоту можно слышать отдельно, моно и стерео правятся порознь, рядом эталонный трек.
 
-**Windows 10 / 11:** [скачайте установщик](https://github.com/kxtorze/TONAL/releases/latest) и выберите приложения и форматы плагинов.
+**Windows 10 / 11:** [скачайте установщик](https://github.com/kxtorze/TONAL/releases/latest) `TONAL_<версия>_windows_x64.exe` и выберите приложения и форматы плагинов. Файлы с именем плагина ставят только его.
 
 **Linux, бета:** [скачайте архив](https://github.com/kxtorze/TONAL/releases/latest), распакуйте и выполните `./install.sh`. Нужны Ubuntu 22.04, Debian 12, Fedora 36 или новее.
 
