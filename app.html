@@ -25,7 +25,7 @@
 <header class="hero one app"><div class="wrap">
  <div><div class="name">TONAL</div><div data-i="t8" class="kicker">Free · no sign-up</div>
   <h1 data-i="t9">Know the key and BPM of every beat in one go</h1><p data-i="t10" class="lead">A folder of beats and not one label. Drop it into TONAL and every track gets a key, a Camelot code and a BPM. No internet, no sign-up.</p>
-  <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t1">Download free</span><small class="ver">Version 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t2">For Linux</span><small><span data-i="t3">beta</span></small></span></a><a class="btn ghost" href="docs/TONAL-Manual-EN.pdf" data-ru="docs/TONAL-Manual-RU.pdf"><span data-i="t4">User guide (PDF)</span></a></div><div class="meta"><span class="chip">Windows 10 / 11</span><span class="chip">Linux</span><span class="chip">Standalone</span></div></div>
+  <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t1">Download free</span><small class="ver">Version 0.19.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t2">For Linux</span><small><span data-i="t3">beta</span></small></span></a><a class="btn ghost" href="docs/TONAL-Guide-EN.pdf" data-ru="docs/TONAL-Guide-RU.pdf"><span data-i="t4">User guide (PDF)</span></a></div><div class="meta"><span class="chip">Windows 10 / 11</span><span class="chip">Linux</span><span class="chip">Standalone</span></div></div>
  <div class="frame"><img data-src="app" alt="TONAL" decoding="async"></div>
 </div></header>
 
@@ -38,14 +38,14 @@
 
 <section class="final"><div class="wrap"><div class="card">
  <h2 data-i="t23">Try it on your next beat</h2>
- <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t24">Download free</span><small class="ver">Version 0.16.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t25">For Linux</span><small><span data-i="t26">beta</span></small></span></a></div>
+ <div class="cta"><a class="btn primary dl" href="https://github.com/kxtorze/TONAL/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span><span data-i="t24">Download free</span><small class="ver">Version 0.19.0 · Windows</small></span></a><a class="btn ghost lin" href="https://github.com/kxtorze/TONAL/releases/latest"><span><span data-i="t25">For Linux</span><small><span data-i="t26">beta</span></small></span></a></div>
 </div></div></section>
 
 <a class="next" href="key.html"><div class="wrap"><div class="kicker"><span data-i="t21">Next</span></div><h2>TONAL <span>Key</span> <i>→</i></h2><p data-i="t22" class="sub">Listens to your beat and knows its notes</p>
  <div class="rise key"><span class="win"><img data-src="key" alt="TONAL Key" decoding="async"><i hidden class="key"><canvas aria-hidden="true"></canvas></i></span></div></div></a>
 
 <footer><div class="wrap">
- <div>© 2026 TONAL <span class="vtxt">0.16.0</span><div class="flinks"><a href="legal.html#privacy"><span data-i="t27">Privacy</span></a><a href="legal.html#terms"><span data-i="t28">Terms of use</span></a><a href="https://github.com/kxtorze/TONAL">GitHub</a></div></div>
+ <div>© 2026 TONAL <span class="vtxt">0.19.0</span><div class="flinks"><a href="legal.html#privacy"><span data-i="t27">Privacy</span></a><a href="legal.html#terms"><span data-i="t28">Terms of use</span></a><a href="https://github.com/kxtorze/TONAL">GitHub</a></div></div>
  <div class="legal"><img src="img/vst-compatible.svg" alt="VST Compatible"><span data-i="t29">VST is a registered trademark of Steinberg Media Technologies GmbH. Third-party licences are in the TONAL installation folder.</span></div>
 </div></footer>
 <script>
@@ -58,7 +58,7 @@ const WAVES = [[0, 'DJ', 'DJ'], [3], [4, 'Неон', 'Neon'], [1, 'Моно', 'M
 const keep = (name, value) => { try { localStorage.setItem(name, value); } catch { /* private window */ } };
 const kept = (name) => { try { return localStorage.getItem(name); } catch { return null; } };
 let wave = 0;
-let version = '0.16.0';
+let version = '0.19.0';
 const asked = new URLSearchParams(location.search);
 let light = (asked.get('theme') || kept('tonal-theme')) === 'light';
 let lang = asked.get('lang') || kept('tonal-lang') || (/^(ru|uk|be|kk)/i.test(navigator.language) ? 'ru' : 'en');
@@ -90,14 +90,14 @@ function show() {
 for (const b of all('[data-l]')) b.onclick = () => { lang = b.dataset.l; keep('tonal-lang', lang); show(); };
 document.getElementById('theme').onclick = () => { light = !light; keep('tonal-theme', light ? 'light' : 'dark'); show(); };
 show();
-// The button always gives the latest release.
+// The button always gives the whole package of the latest release; the installers of single plug-ins lie next to it.
 fetch('https://api.github.com/repos/kxtorze/TONAL/releases/latest').then((reply) => (reply.ok ? reply.json() : null)).then((release) => {
   if (!release?.tag_name) return;
   version = release.tag_name.replace(/^v/, '');
   const files = release.assets || [];
-  const file = files.find((x) => /windows.*x64.*\.exe$/i.test(x.name)) || files.find((x) => /\.exe$/i.test(x.name));
+  const file = files.find((x) => /^TONAL_\d.*windows.*x64.*\.exe$/i.test(x.name));
   if (file) for (const e of all('a.dl')) e.href = file.browser_download_url;
-  const linux = files.find((x) => /linux.*x64.*\.tar\.gz$/i.test(x.name));
+  const linux = files.find((x) => /^TONAL_\d.*linux.*x64.*\.tar\.gz$/i.test(x.name));
   if (linux) for (const e of all('a.lin')) e.href = linux.browser_download_url;
   show();
 }).catch(() => {});
